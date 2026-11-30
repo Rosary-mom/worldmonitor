@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-26",
+  "generated": "2026-11-30",
   "timezone": "Europe/Berlin",
   "title": "Zusammenarbeit",
-  "note": "Statischer Snapshot vom 26.11.2026 (Europe/Berlin). Abgleich mit Organigramm v2: MT-EVI und die neuen bzw. nicht geweckten Rollen auf „schläft“. Keine Klarnamen, keine Schlüssel, keine Gesundheitsdaten.",
+  "note": "Statischer Snapshot vom 30.11.2026 (Europe/Berlin). Mathe-Prof (GB-MATHE) ergänzt, direkt unter Uwe. MT-EVI und die nicht geweckten Rollen auf „schläft“. Keine Klarnamen außer Uwe, keine Schlüssel, keine Gesundheitsdaten.",
   "agents": [
     {
       "id": "GB-RDIR",
@@ -22,6 +22,16 @@
       "status": "wach",
       "avatar": "./avatars/avatar-regie.svg",
       "vaultId": "Koordination/Regie.md",
+      "cluster": "leitung"
+    },
+    {
+      "id": "GB-MATHE",
+      "label": "Mathe-Prof",
+      "role": "Mathe-Digest, Einordnung nach Grenznutzen / Q-Hebel",
+      "kind": "bot",
+      "status": "wach",
+      "avatar": "./avatars/avatar-agent.svg",
+      "vaultId": "Koordination/Mathe-Prof.md",
       "cluster": "leitung"
     },
     {

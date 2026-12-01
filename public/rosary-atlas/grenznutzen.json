@@ -1,0 +1,74 @@
+{
+  "datum": "2026-12-01",
+  "stand": "Di 01.12.2026, 08:15 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 85900,
+  "summe_label": "85.900 €",
+  "top": [
+    {
+      "rang": 1,
+      "titel": "RH, Lean-zertifiziert (21.11.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 9300,
+      "wert_label": "9.300 €",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    },
+    {
+      "rang": 2,
+      "titel": "Q-Hebel (`u = Q(s − 1/2)`)",
+      "kategorie": "eigen",
+      "wert_eur": 8700,
+      "wert_label": "8.700 €",
+      "url": null
+    },
+    {
+      "rang": 3,
+      "titel": "GRH für Dirichlet-L-Funktionen, Lean-zertifiziert (24.11.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 8700,
+      "wert_label": "8.700 €",
+      "url": "https://math.mit.edu/~drew/grh/"
+    },
+    {
+      "rang": 4,
+      "titel": "Riemann- und Lean-Monitoring",
+      "kategorie": "eigene Auswertung fremder Quelle",
+      "wert_eur": 8000,
+      "wert_label": "8.000 €",
+      "url": null
+    },
+    {
+      "rang": 5,
+      "titel": "AxiomMath/erh-totally-real",
+      "kategorie": "fremd",
+      "wert_eur": 7300,
+      "wert_label": "7.300 €",
+      "url": "https://github.com/AxiomMath/erh-totally-real"
+    },
+    {
+      "rang": 6,
+      "titel": "Weil-Positivitätskriterium (Lean-Formalisierung)",
+      "kategorie": "fremd",
+      "wert_eur": 7300,
+      "wert_label": "7.300 €",
+      "url": "https://lefttosolve.com/p/RiemannHypothesis.weil_positivity_criterion"
+    },
+    {
+      "rang": 7,
+      "titel": "Li-Kriterium (Lean-Formalisierung)",
+      "kategorie": "fremd",
+      "wert_eur": 7000,
+      "wert_label": "7.000 €",
+      "url": "https://lefttosolve.com/p/RiemannHypothesis.li_criterion"
+    },
+    {
+      "rang": 8,
+      "titel": "ESG- und LOGOS-Cockpit (Colab/k3)",
+      "kategorie": "eigen",
+      "wert_eur": 6000,
+      "wert_label": "6.000 €",
+      "url": "https://rosary-mom.github.io/Bio2.0/k3/"
+    }
+  ],
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-01",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-01"
+}

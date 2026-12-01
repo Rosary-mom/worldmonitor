@@ -20,6 +20,7 @@ ROSARY-ATLAS ist ein lokal betriebenes, Obsidian-basiertes Multi-Agent-Orchester
 
 - **vault-graph.html** – Selbstständige, offline-fähige HTML-Datei mit interaktivem Force-Directed-Graph des Vaults (Stand 27.11.2026: 184 Notizen, 555 Verknüpfungen; Gruppen inkl. „Nachweise“, Timeline, Suche; Notiznamen anonymisiert; Ergänzung AlphaFold und AlphaFold-Kulturen).
 - **vault-graph-widget.html** – kompaktes, iframe-taugliches Widget (mobil ohne horizontales Scrollen) – online: https://monitor.rosenkranz.eu.com/rosary-atlas/vault-graph-widget.html
+- **grenznutzen.json** – aktuelle Grenznutzen-Rangliste (Top-Einträge und Summe) für das Zusammenarbeit-Fenster in `vault-graph.html`. Wird von `vault-collab.js` geladen; das Cluster-Bild bleibt unverändert.
 
 ### Organigramm (Stand 26.11.2026)
 

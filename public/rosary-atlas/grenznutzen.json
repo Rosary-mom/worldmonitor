@@ -6,6 +6,14 @@
   "top": [
     {
       "rang": 1,
+      "titel": "Q-Hebel (`u = Q(s − 1/2)`)",
+      "kategorie": "eigen",
+      "wert_eur": 8700,
+      "wert_label": "8.700 €",
+      "url": null
+    },
+    {
+      "rang": 2,
       "titel": "RF-409: designtes Protein aktiviert defekte Insulinrezeptoren (Sci. Transl. Med., 27.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11600,
@@ -13,7 +21,7 @@
       "url": "https://medicalxpress.com/news/2026-11-artificial-protein-faulty-insulin-receptors.html"
     },
     {
-      "rang": 2,
+      "rang": 3,
       "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11000,
@@ -21,7 +29,7 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     },
     {
-      "rang": 3,
+      "rang": 4,
       "titel": "RH, Lean-zertifiziert (21.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 9300,
@@ -29,20 +37,12 @@
       "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
     },
     {
-      "rang": 4,
+      "rang": 5,
       "titel": "GRH für Dirichlet-L-Funktionen, Lean-zertifiziert (24.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 8700,
       "wert_label": "8.700 €",
       "url": "https://math.mit.edu/~drew/grh/"
-    },
-    {
-      "rang": 5,
-      "titel": "Q-Hebel (`u = Q(s − 1/2)`)",
-      "kategorie": "eigen",
-      "wert_eur": 8700,
-      "wert_label": "8.700 €",
-      "url": null
     },
     {
       "rang": 6,

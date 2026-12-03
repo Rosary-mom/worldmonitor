@@ -140,6 +140,7 @@ window.addEventListener('unhandledrejection', (e) => {
 import { debugInjectTestEvents, debugGetCells, getCellCount } from '@/services/geo-convergence';
 import { initMetaTags } from '@/services/meta-tags';
 import { installRuntimeFetchPatch } from '@/services/runtime';
+import { installHostedStaticFetchGate, isHostedStaticSite } from '@/services/hosted-static';
 import { loadDesktopSecrets } from '@/services/runtime-config';
 import { initAnalytics, trackApiKeysSnapshot } from '@/services/analytics';
 import { applyStoredTheme } from '@/utils/theme-manager';
@@ -149,17 +150,18 @@ import { clearChunkReloadGuard, installChunkReloadGuard } from '@/bootstrap/chun
 // Auto-reload on stale chunk 404s after deployment (Vite fires this for modulepreload failures).
 const chunkReloadStorageKey = installChunkReloadGuard(__APP_VERSION__);
 
-// Initialize Vercel Analytics
-inject();
-
-// Initialize PostHog product analytics
-void initAnalytics();
+// Hosted pages do not report analytics. Those calls are not part of the static document.
+if (!isHostedStaticSite()) {
+  inject();
+  void initAnalytics();
+}
 
 // Initialize dynamic meta tags for sharing
 initMetaTags();
 
 // In desktop mode, route /api/* calls to the local Tauri sidecar backend.
 installRuntimeFetchPatch();
+installHostedStaticFetchGate();
 loadDesktopSecrets().then(async () => {
   await initAnalytics();
   trackApiKeysSnapshot();
@@ -243,13 +245,8 @@ if ('__TAURI_INTERNALS__' in window || '__TAURI__' in window) {
 if (!('__TAURI_INTERNALS__' in window) && !('__TAURI__' in window)) {
   import('virtual:pwa-register').then(({ registerSW }) => {
     registerSW({
-      onRegisteredSW(_swUrl, registration) {
-        if (registration) {
-          setInterval(async () => {
-            if (!navigator.onLine) return;
-            try { await registration.update(); } catch {}
-          }, 60 * 60 * 1000);
-        }
+      onRegisteredSW() {
+        // The service worker is a static file. Do not schedule an update loop.
       },
       onOfflineReady() {
         console.log('[PWA] App ready for offline use');

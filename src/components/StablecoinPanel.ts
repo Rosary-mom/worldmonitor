@@ -2,6 +2,7 @@ import { Panel } from './Panel';
 import { t } from '@/services/i18n';
 import { escapeHtml } from '@/utils/sanitize';
 import { MarketServiceClient } from '@/generated/client/worldmonitor/market/v1/service_client';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import type { ListStablecoinMarketsResponse } from '@/generated/client/worldmonitor/market/v1/service_client';
 
 type StablecoinResult = ListStablecoinMarketsResponse;
@@ -33,6 +34,10 @@ export class StablecoinPanel extends Panel {
 
   constructor() {
     super({ id: 'stablecoins', title: t('panels.stablecoins'), showCount: false });
+    if (isHostedStaticSite()) {
+      this.loading = false;
+      return;
+    }
     void this.fetchData();
     this.refreshInterval = setInterval(() => this.fetchData(), 3 * 60000);
   }

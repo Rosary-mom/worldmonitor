@@ -12,6 +12,7 @@
  */
 
 import { isDesktopRuntime } from './runtime';
+import { isHostedStaticSite } from './hosted-static';
 import { getRuntimeConfigSnapshot, type RuntimeSecretKey } from './runtime-config';
 import { SITE_VARIANT } from '@/config';
 import { isMobileDevice } from '@/utils';
@@ -142,6 +143,7 @@ const POSTHOG_HOST = isDesktopRuntime()
 // ── Public API ──
 
 export async function initAnalytics(): Promise<void> {
+  if (isHostedStaticSite()) return;
   if (!POSTHOG_KEY) return;
   if (initPromise) return initPromise;
 

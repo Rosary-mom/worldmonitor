@@ -20,6 +20,7 @@ import {
 } from '@/services/data-freshness';
 import { getLearningProgress } from '@/services/country-instability';
 import { fetchCachedRiskScores } from '@/services/cached-risk-scores';
+import { isHostedStaticSite } from '@/services/hosted-static';
 
 export class StrategicRiskPanel extends Panel {
   private overview: StrategicRiskOverview | null = null;
@@ -43,6 +44,14 @@ export class StrategicRiskPanel extends Panel {
   }
 
   private async init(): Promise<void> {
+    if (isHostedStaticSite()) {
+      try {
+        await this.refresh();
+      } catch (error) {
+        console.error('[StrategicRiskPanel] Init error:', error);
+      }
+      return;
+    }
     this.showLoading();
     try {
       // Subscribe to data freshness changes - debounce to avoid excessive recalculations
@@ -75,7 +84,7 @@ export class StrategicRiskPanel extends Panel {
     // Try to get cached scores during learning mode
     const { inLearning } = getLearningProgress();
     this.usedCachedScores = false;
-    if (inLearning) {
+    if (inLearning && !isHostedStaticSite()) {
       const cached = await fetchCachedRiskScores(this.signal);
       if (cached && cached.strategicRisk) {
         this.usedCachedScores = true;

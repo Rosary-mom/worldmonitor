@@ -1,4 +1,5 @@
 import type { AppContext, AppModule } from '@/app/app-context';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import type { NewsItem, MapLayers, SocialUnrestEvent } from '@/types';
 import type { MarketData } from '@/types';
 import type { TimeRange } from '@/components';
@@ -144,6 +145,7 @@ export class DataLoaderManager implements AppModule {
   }
 
   async loadAllData(): Promise<void> {
+    if (isHostedStaticSite()) return;
     const runGuarded = async (name: string, fn: () => Promise<void>): Promise<void> => {
       if (this.ctx.isDestroyed || this.ctx.inFlight.has(name)) return;
       this.ctx.inFlight.add(name);
@@ -252,6 +254,7 @@ export class DataLoaderManager implements AppModule {
   }
 
   async loadDataForLayer(layer: keyof MapLayers): Promise<void> {
+    if (isHostedStaticSite()) return;
     if (this.ctx.isDestroyed || this.ctx.inFlight.has(layer)) return;
     this.ctx.inFlight.add(layer);
     this.ctx.map?.setLayerLoading(layer, true);

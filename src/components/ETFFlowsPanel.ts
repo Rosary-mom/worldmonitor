@@ -2,6 +2,7 @@ import { Panel } from './Panel';
 import { t } from '@/services/i18n';
 import { escapeHtml } from '@/utils/sanitize';
 import { MarketServiceClient } from '@/generated/client/worldmonitor/market/v1/service_client';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import type { ListEtfFlowsResponse } from '@/generated/client/worldmonitor/market/v1/service_client';
 
 type ETFFlowsResult = ListEtfFlowsResponse;
@@ -33,6 +34,10 @@ export class ETFFlowsPanel extends Panel {
 
   constructor() {
     super({ id: 'etf-flows', title: t('panels.etfFlows'), showCount: false });
+    if (isHostedStaticSite()) {
+      this.loading = false;
+      return;
+    }
     // Delay initial fetch by 8s to avoid competing with stock/commodity Yahoo calls
     // during cold start — all share a global yahooGate() rate limiter on the sidecar
     setTimeout(() => void this.fetchData(), 8_000);

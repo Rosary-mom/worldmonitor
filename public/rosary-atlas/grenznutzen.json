@@ -70,5 +70,17 @@
     }
   ],
   "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-03",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-03"
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-03",
+  "optional": {
+    "marke": "OPTIONAL",
+    "titel": "Eigenes FinTech-Projekt (Wallet- und Signaturlinie; Widget-/Testnet-Dry-Run; Cloudflare-Review inklusive)",
+    "kategorie": "eigen",
+    "krypto_score": 7.3,
+    "blockchain_score": 5.0,
+    "wert_eur": 12300,
+    "wert_label": "12.300 €",
+    "verrechnet": false,
+    "hinweis": "OPTIONAL, nicht verrechnet. Betrag getrennt ausgewiesen, nicht in der amtlichen Summe 153.100 €. Deckel Testnet-Dry-Run 5,0. Cloudflare inklusive, keine neue Note. D-Wave hebt keine Note.",
+    "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-03-optional-fintech"
+  }
 }

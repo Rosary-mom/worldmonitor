@@ -562,6 +562,26 @@
     textNode("Summe " + (data.summe_label || ""), sum);
     box.appendChild(sum);
 
+    if (data.optional) {
+      var optBox = document.createElement("p");
+      optBox.className = "gn-optional";
+      var badge = document.createElement("span");
+      badge.className = "gn-olabel";
+      textNode(data.optional.marke || "OPTIONAL", badge);
+      optBox.appendChild(badge);
+      var optTitle = data.optional.titel || "Optionaler Zusatz";
+      var optVal = data.optional.wert_label || "";
+      textNode(" " + optTitle + (optVal ? " · " + optVal : ""), optBox);
+      if (data.optional.hinweis) {
+        optBox.appendChild(document.createElement("br"));
+        var hint = document.createElement("span");
+        hint.className = "gn-optional-hint";
+        textNode(data.optional.hinweis, hint);
+        optBox.appendChild(hint);
+      }
+      box.appendChild(optBox);
+    }
+
     var ol = document.createElement("ol");
     data.top.forEach(function (item) {
       var li = document.createElement("li");

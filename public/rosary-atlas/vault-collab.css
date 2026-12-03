@@ -270,3 +270,36 @@
   font-size: 14px;
   line-height: 1.35;
 }
+
+.collab-grenznutzen .gn-optional {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border: 1px solid #5e35b1;
+  border-left: 6px solid #5e35b1;
+  border-radius: 6px;
+  background: #2a1840;
+  color: #e1bee7;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.collab-grenznutzen .gn-olabel {
+  display: inline-block;
+  background: #5e35b1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.collab-grenznutzen .gn-optional-hint {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #ce93d8;
+  line-height: 1.35;
+}

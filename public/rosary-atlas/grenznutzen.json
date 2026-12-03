@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-02",
-  "stand": "Mi 02.12.2026, 08:15 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 127800,
-  "summe_label": "127.800 €",
+  "datum": "2026-12-03",
+  "stand": "Do 03.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 153100,
+  "summe_label": "153.100 €",
   "top": [
     {
       "rang": 1,
@@ -46,6 +46,14 @@
     },
     {
       "rang": 6,
+      "titel": "grh-lean: kompakter Lean-4-Beweis von RH und GRH (Dirichlet), ca. 76.000 Zeilen (02.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 8000,
+      "wert_label": "8.000 €",
+      "url": "https://deallocatedobjects.com/posts/the-riemann-hypothesis-proof-is-now-down-to-76000-lines"
+    },
+    {
+      "rang": 7,
       "titel": "Riemann- und Lean-Monitoring",
       "kategorie": "eigene Auswertung fremder Quelle",
       "wert_eur": 8000,
@@ -53,22 +61,14 @@
       "url": null
     },
     {
-      "rang": 7,
+      "rang": 8,
       "titel": "Weil-Positivitätskriterium (Lean-Formalisierung)",
       "kategorie": "fremd",
       "wert_eur": 7300,
       "wert_label": "7.300 €",
       "url": "https://lefttosolve.com/p/RiemannHypothesis.weil_positivity_criterion"
-    },
-    {
-      "rang": 8,
-      "titel": "AxiomMath/erh-totally-real",
-      "kategorie": "fremd",
-      "wert_eur": 7300,
-      "wert_label": "7.300 €",
-      "url": "https://github.com/AxiomMath/erh-totally-real"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-02",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-02"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-03",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-03"
 }

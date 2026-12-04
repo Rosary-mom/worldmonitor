@@ -1,0 +1,3 @@
+# Hosted site is static. These handlers stay in the repo for tests and the
+# desktop sidecar, and are not uploaded as Vercel serverless functions.
+/api

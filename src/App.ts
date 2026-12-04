@@ -17,6 +17,7 @@ import { loadFromStorage, parseMapUrlState, saveToStorage, isMobileDevice } from
 import type { ParsedMapUrlState } from '@/utils';
 import { SignalModal, IntelligenceGapBadge } from '@/components';
 import { isDesktopRuntime } from '@/services/runtime';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import { trackEvent, trackDeeplinkOpened } from '@/services/analytics';
 import { preloadCountryGeometry, getCountryNameByCode } from '@/services/country-geometry';
 import { initI18n } from '@/services/i18n';
@@ -309,8 +310,8 @@ export class App {
       }
     });
 
-    // Check AIS configuration before init
-    if (!isAisConfigured()) {
+    // Check AIS configuration before init. The hosted site does not open the snapshot feed.
+    if (isHostedStaticSite() || !isAisConfigured()) {
       this.state.mapLayers.ais = false;
     } else if (this.state.mapLayers.ais) {
       initAisStream();
@@ -367,7 +368,9 @@ export class App {
     // Phase 6: Data loading
     this.dataLoader.syncDataFreshnessWithLayers();
     await preloadCountryGeometry();
-    await this.dataLoader.loadAllData();
+    if (!isHostedStaticSite()) {
+      await this.dataLoader.loadAllData();
+    }
 
     startLearning();
 
@@ -382,9 +385,11 @@ export class App {
       this.state.map?.hideLayerToggle('cyberThreats');
     }
 
-    // Phase 7: Refresh scheduling
-    this.setupRefreshIntervals();
-    this.eventHandlers.setupSnapshotSaving();
+    // Phase 7: Refresh scheduling. Hosted pages keep the shell and do not re-fetch.
+    if (!isHostedStaticSite()) {
+      this.setupRefreshIntervals();
+      this.eventHandlers.setupSnapshotSaving();
+    }
     cleanOldSnapshots().catch((e) => console.warn('[Storage] Snapshot cleanup failed:', e));
 
     // Phase 8: Deep links + update checks

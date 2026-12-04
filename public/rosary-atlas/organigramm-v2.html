@@ -1133,23 +1133,6 @@
     flashGroups();
   }
 
-  async function poll() {
-    if (!httpMode) return false;
-    for (const file of STATE_FILES) {
-      try {
-        const res = await fetch(file, { cache: "no-store" });
-        if (!res.ok) continue;
-        const incoming = await res.json();
-        state = merge(state, incoming);
-        render();
-        const live = document.getElementById("liveLabel");
-        live.textContent = "LIVE • HTTP-Sync • " + fmt.format(new Date());
-        return true;
-      } catch (e) { /* nächste Datei bzw. Fallback */ }
-    }
-    return false;
-  }
-
   function toggleAuto() {
     autoOn = !autoOn;
     render();
@@ -1188,16 +1171,10 @@
   document.getElementById("btnFs").addEventListener("click", ev => { ev.stopPropagation(); toggleFs(); });
 
   render();
-  poll().then(ok => {
-    if (!httpMode) {
-      document.getElementById("liveLabel").textContent = "LIVE • eingebettete Daten • Auto-Puls 60 s";
-    } else if (!ok) {
-      document.getElementById("liveLabel").textContent = "LIVE • Fallback eingebettet • warte auf State";
-    }
-  });
+  const liveLabel = document.getElementById("liveLabel");
+  if (liveLabel) liveLabel.textContent = "eingebettete Daten • Auto-Puls 60 s";
 
-  setInterval(async () => {
-    await poll();
+  setInterval(() => {
     if (autoOn) runPulse();
   }, 60000);
 })();

@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-03",
-  "stand": "Do 03.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 153100,
-  "summe_label": "153.100 €",
+  "datum": "2026-12-04",
+  "stand": "Fr 04.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 191500,
+  "summe_label": "191.500 €",
   "top": [
     {
       "rang": 1,
@@ -30,6 +30,14 @@
     },
     {
       "rang": 4,
+      "titel": "Bitcoin-Core-Entwickler: Post-Quanten-Signaturen oberste Priorität, Vorschläge bis Ende Januar 2027 (03.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 10700,
+      "wert_label": "10.700 €",
+      "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
+    },
+    {
+      "rang": 5,
       "titel": "RH, Lean-zertifiziert (21.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 9300,
@@ -37,7 +45,7 @@
       "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
     },
     {
-      "rang": 5,
+      "rang": 6,
       "titel": "GRH für Dirichlet-L-Funktionen, Lean-zertifiziert (24.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 8700,
@@ -45,7 +53,7 @@
       "url": "https://math.mit.edu/~drew/grh/"
     },
     {
-      "rang": 6,
+      "rang": 7,
       "titel": "grh-lean: kompakter Lean-4-Beweis von RH und GRH (Dirichlet), ca. 76.000 Zeilen (02.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 8000,
@@ -53,34 +61,14 @@
       "url": "https://deallocatedobjects.com/posts/the-riemann-hypothesis-proof-is-now-down-to-76000-lines"
     },
     {
-      "rang": 7,
+      "rang": 8,
       "titel": "Riemann- und Lean-Monitoring",
       "kategorie": "eigene Auswertung fremder Quelle",
       "wert_eur": 8000,
       "wert_label": "8.000 €",
       "url": null
-    },
-    {
-      "rang": 8,
-      "titel": "Weil-Positivitätskriterium (Lean-Formalisierung)",
-      "kategorie": "fremd",
-      "wert_eur": 7300,
-      "wert_label": "7.300 €",
-      "url": "https://lefttosolve.com/p/RiemannHypothesis.weil_positivity_criterion"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-03",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-03",
-  "optional": {
-    "marke": "OPTIONAL",
-    "titel": "Eigenes FinTech-Projekt (Wallet- und Signaturlinie; Widget-/Testnet-Dry-Run; Cloudflare-Review inklusive)",
-    "kategorie": "eigen",
-    "krypto_score": 7.3,
-    "blockchain_score": 5.0,
-    "wert_eur": 12300,
-    "wert_label": "12.300 €",
-    "verrechnet": false,
-    "hinweis": "OPTIONAL, nicht verrechnet. Betrag getrennt ausgewiesen, nicht in der amtlichen Summe 153.100 €. Deckel Testnet-Dry-Run 5,0. Cloudflare inklusive, keine neue Note. D-Wave hebt keine Note.",
-    "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-03-optional-fintech"
-  }
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-04",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-04"
 }

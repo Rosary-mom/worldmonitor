@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-04",
-  "stand": "Fr 04.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 191500,
-  "summe_label": "191.500 €",
+  "datum": "2026-12-07",
+  "stand": "Mo 07.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 215500,
+  "summe_label": "215.500 €",
   "top": [
     {
       "rang": 1,
@@ -69,6 +69,6 @@
       "url": null
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-04",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-04"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-07",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-07"
 }

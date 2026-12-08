@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-07",
-  "stand": "Mo 07.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 215500,
-  "summe_label": "215.500 €",
+  "datum": "2026-12-08",
+  "stand": "Di 08.12.2026, 08:00 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 253100,
+  "summe_label": "253.100 €",
   "top": [
     {
       "rang": 1,
@@ -22,6 +22,14 @@
     },
     {
       "rang": 3,
+      "titel": "Delving Bitcoin #3338: Design für ein Bitcoin-Kryptographie-Upgrade (07.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 11300,
+      "wert_label": "11.300 €",
+      "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
+    },
+    {
+      "rang": 4,
       "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11000,
@@ -29,7 +37,7 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     },
     {
-      "rang": 4,
+      "rang": 5,
       "titel": "Bitcoin-Core-Entwickler: Post-Quanten-Signaturen oberste Priorität, Vorschläge bis Ende Januar 2027 (03.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 10700,
@@ -37,7 +45,7 @@
       "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
     },
     {
-      "rang": 5,
+      "rang": 6,
       "titel": "RH, Lean-zertifiziert (21.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 9300,
@@ -45,30 +53,22 @@
       "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
     },
     {
-      "rang": 6,
+      "rang": 7,
+      "titel": "lean-svm PR #37: zertifizierte Falcon-512- und FN-DSA-512-Verifier für Solana (08.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 9000,
+      "wert_label": "9.000 €",
+      "url": "https://github.com/aeyakovenko/lean-svm/pull/37"
+    },
+    {
+      "rang": 8,
       "titel": "GRH für Dirichlet-L-Funktionen, Lean-zertifiziert (24.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 8700,
       "wert_label": "8.700 €",
       "url": "https://math.mit.edu/~drew/grh/"
-    },
-    {
-      "rang": 7,
-      "titel": "grh-lean: kompakter Lean-4-Beweis von RH und GRH (Dirichlet), ca. 76.000 Zeilen (02.12.2026)",
-      "kategorie": "fremd",
-      "wert_eur": 8000,
-      "wert_label": "8.000 €",
-      "url": "https://deallocatedobjects.com/posts/the-riemann-hypothesis-proof-is-now-down-to-76000-lines"
-    },
-    {
-      "rang": 8,
-      "titel": "Riemann- und Lean-Monitoring",
-      "kategorie": "eigene Auswertung fremder Quelle",
-      "wert_eur": 8000,
-      "wert_label": "8.000 €",
-      "url": null
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-07",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-07"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-08",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-08"
 }

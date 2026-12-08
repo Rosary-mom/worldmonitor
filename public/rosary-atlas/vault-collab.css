@@ -303,3 +303,41 @@
   color: #ce93d8;
   line-height: 1.35;
 }
+
+.collab-grenznutzen .gn-ergaenzung {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border: 1px solid #9c4a2b;
+  border-left: 6px solid #9c4a2b;
+  border-radius: 6px;
+  background: #3a241c;
+  color: #f0d4c8;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.collab-grenznutzen .gn-elabel {
+  display: inline-block;
+  background: #9c4a2b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.collab-grenznutzen .gn-ergaenzung-hint {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #e8c8b8;
+  line-height: 1.35;
+  font-style: italic;
+}
+
+.collab-grenznutzen .gn-ergaenzung a {
+  color: #f0d4c8;
+}

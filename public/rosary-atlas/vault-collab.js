@@ -582,6 +582,51 @@
       box.appendChild(optBox);
     }
 
+    if (data.ergaenzung) {
+      var ergBox = document.createElement("p");
+      ergBox.className = "gn-ergaenzung";
+      var ebadge = document.createElement("span");
+      ebadge.className = "gn-elabel";
+      textNode(data.ergaenzung.marke || "ERGÄNZUNG", ebadge);
+      ergBox.appendChild(ebadge);
+      var ergTitle = data.ergaenzung.titel || "Ergänzung";
+      textNode(" " + ergTitle, ergBox);
+      var items = data.ergaenzung.eintraege || [];
+      if (items.length) {
+        var eul = document.createElement("ul");
+        items.forEach(function (item) {
+          var eli = document.createElement("li");
+          var label = (item.rang ? "Rang " + item.rang + ": " : "") + (item.titel || "");
+          if (item.url) {
+            var ea = document.createElement("a");
+            ea.href = item.url;
+            ea.rel = "noopener noreferrer";
+            ea.target = "_blank";
+            textNode(label, ea);
+            eli.appendChild(ea);
+          } else {
+            textNode(label, eli);
+          }
+          if (item.wert_label) {
+            var esp = document.createElement("span");
+            esp.className = "gn-eur";
+            textNode(" · " + item.wert_label, esp);
+            eli.appendChild(esp);
+          }
+          eul.appendChild(eli);
+        });
+        ergBox.appendChild(eul);
+      }
+      if (data.ergaenzung.hinweis) {
+        ergBox.appendChild(document.createElement("br"));
+        var ehint = document.createElement("span");
+        ehint.className = "gn-ergaenzung-hint";
+        textNode(data.ergaenzung.hinweis, ehint);
+        ergBox.appendChild(ehint);
+      }
+      box.appendChild(ergBox);
+    }
+
     var ol = document.createElement("ol");
     data.top.forEach(function (item) {
       var li = document.createElement("li");

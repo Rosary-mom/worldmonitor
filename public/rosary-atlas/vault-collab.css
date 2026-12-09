@@ -13,6 +13,7 @@
   --collab-handoff: #79C7FF;
   --collab-watch: #F0C14B;
   --collab-loop: #D7B4FF;
+  --collab-trigger: #E07A3D;
   --collab-border: #D4AF37;
 }
 
@@ -179,6 +180,11 @@
   border-radius: 3px;
   opacity: 0.75;
 }
+.collab-swatch.trigger {
+  background: transparent;
+  border: 2px dashed var(--collab-trigger);
+  border-radius: 3px;
+}
 .collab-swatch.sub { background: #6EA8C9; }
 .collab-swatch.scout { background: #3D7A4A; }
 
@@ -282,6 +288,7 @@
 .collab-kind.loop { color: var(--collab-loop); }
 .collab-kind.geplant { color: var(--collab-geplant); }
 .collab-kind.ersetzt { color: #A38A5C; }
+.collab-kind.trigger { color: var(--collab-trigger); }
 
 .collab-overlay {
   position: absolute;

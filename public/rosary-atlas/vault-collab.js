@@ -48,6 +48,7 @@
     "AF-KULT": "./avatars/avatar-techbio.svg",
     "SC-06": "./avatars/avatar-sc06.svg",
     "WW-COCKPIT": "./avatars/avatar-cockpit.svg",
+    "VERCEL": "./avatars/avatar-tech.svg",
     "UWE": "./avatars/avatar-person.svg",
     "GSM": "./avatars/avatar-hermes.svg",
     "GB-COS": "./avatars/avatar-leitung.svg",
@@ -142,6 +143,7 @@
     if (kind === "loop") return { color: "#D7B4FF", width: 2.8, opacity: 0.95, dash: "8 4 2 4", marker: "url(#collab-arrow-loop)", particle: false, bow: 0.46 };
     if (kind === "geplant") return { color: "#9A8F78", width: 2, opacity: 0.45, dash: "5 7", marker: "url(#collab-arrow-dim)", particle: false, bow: 0.16 };
     if (kind === "ersetzt") return { color: "#A38A5C", width: 1.8, opacity: 0.75, dash: "2 5", marker: "url(#collab-arrow-dim)", particle: false, bow: 0.22 };
+    if (kind === "trigger") return { color: "#E07A3D", width: 1.7, opacity: 0.8, dash: "3 4", marker: "url(#collab-arrow-trigger)", particle: false, bow: 0.1 };
     return { color: "#8A6A22", width: 1.8, opacity: 0.7, dash: null, marker: "url(#collab-arrow-link)", particle: false, bow: 0.12 };
   }
 
@@ -151,6 +153,7 @@
     if (kind === "loop") return "Loop";
     if (kind === "ersetzt") return "ersetzt";
     if (kind === "geplant") return "geplant";
+    if (kind === "trigger") return "Trigger";
     if (kind === "link") return "Verbindung";
     return kind || "Kante";
   }
@@ -410,6 +413,7 @@
     marker(defs, "collab-arrow-loop", "#D7B4FF");
     marker(defs, "collab-arrow-link", "#8A6A22");
     marker(defs, "collab-arrow-dim", "#9A8F78");
+    marker(defs, "collab-arrow-trigger", "#E07A3D");
     el("clipPath", { id: "collab-particle-clip" }, defs).appendChild(
       el("circle", { cx: "11", cy: "11", r: "11" })
     );
@@ -487,7 +491,10 @@
       textNode(tipText, tip);
       var key = ix.from + "->" + ix.to + "#" + i;
       pathsByKey[key] = path;
-      var showLabel = ix.label && (ix.kind === "loop" || ix.kind === "ersetzt" || ix.kind === "geplant");
+      var showLabel = ix.label && (
+        ix.kind === "loop" || ix.kind === "ersetzt" || ix.kind === "geplant" ||
+        (ix.kind === "trigger" && ix.to === "WW-COCKPIT")
+      );
       if (showLabel) {
         var mid = midpoint(path);
         try {
@@ -632,6 +639,7 @@
       ["loop", "Loop"],
       ["ersetzt", "ersetzt"],
       ["kante-geplant", "Kante geplant (gestrichelt, gedimmt)"],
+      ["trigger", "Trigger (manuell oder automatisch)"],
       ["sub", "Subagent"],
       ["scout", "Scout"]
     ].forEach(function (row) {

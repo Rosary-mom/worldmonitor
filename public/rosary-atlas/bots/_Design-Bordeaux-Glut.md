@@ -12,6 +12,7 @@ tags: [ki-netzwerk, design, bordeaux-glut, entwurf]
 # Design „Bordeaux-Glut“
 
 ## Regel
+
 „Bordeaux-Glut“ ist ab sofort das offizielle Design für alle Bots, Agenten und Subagenten, auch für das RKW-Cockpit und den Dschungelbuch-Bereich.
 
 Die lokalen Hermes- und Cockpit-Agenten sehen das gemeinsame Gedächtnis der Grok Bots nicht. Deshalb steht diese Regel hier im Vault bzw. in Obsidian.
@@ -46,6 +47,7 @@ Hintergrund-Orbs (Block `test-bordeauxglut`, Klasse `mh-orb-bordeauxglut`; im Qu
 Schriften laut Quelle: Palatino Linotype / Palatino (body), Rosario (Vault-Graph), Rockwell Extra Bold / Rockwell (Überschriften, Gold).
 
 ## Geltungsbereich
+
 - alle Bots
 - alle Agenten
 - alle Subagenten
@@ -54,6 +56,7 @@ Schriften laut Quelle: Palatino Linotype / Palatino (body), Rosario (Vault-Graph
 - Dschungelbuch-Bereich
 
 ## Datum und Quelle
+
 - Datum: 09.12.2026 (11:20)
 - Quelle: Uwe, 09.12.2026
 - Palette ausgelesen aus: https://rosary-mom.github.io/Bio2.0/rosary-atlas/vault-graph.html (nur gelesen)

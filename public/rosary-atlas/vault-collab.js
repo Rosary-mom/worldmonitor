@@ -1,40 +1,22 @@
-/* vault-collab.js — simulated handoffs of awakened agents, with avatars.
-   Static snapshot only. No secrets. No real-person names. */
+/* vault-collab.js — Zusammenarbeit der Rollen aus TEAM_SNAPSHOT.
+   Static snapshot only. Names, roles, relationships and status.
+   No message contents, accounts, keys or health records.
+   The owner is the named root; other people are not named. */
 (function () {
   "use strict";
-  window.VAULT_COLLAB_VERSION = "2026-12-01";
+  window.VAULT_COLLAB_VERSION = "2026-12-09";
 
   var NS = "http://www.w3.org/2000/svg";
   var XLINK = "http://www.w3.org/1999/xlink";
-  var VIEW = { w: 1100, h: 1180 };
-  var SLOTS = {
-    "SC-06": [550, 78],
-    "GB-RDIR": [380, 230],
-    "GB-REGIE": [720, 230],
-    "GB-FIDELIO": [110, 400],
-    "GB-ARCHY": [330, 400],
-    "GB-DATEN": [550, 400],
-    "GB-MARVIN": [770, 400],
-    "GB-BUECHER": [990, 400],
-    "M4": [550, 530],
-    "GB-DOC": [150, 650],
-    "MT-ERN": [350, 650],
-    "MT-BEW": [530, 650],
-    "MT-SCHLAF": [710, 650],
-    "MT-EVI": [910, 650],
-    "WW-COCKPIT": [350, 820],
-    "WW-DSCHUNGEL": [750, 820],
-    "WW-BALOO": [110, 955],
-    "WW-MOGLI": [330, 955],
-    "WW-MONIE": [550, 955],
-    "WW-EDU": [770, 955],
-    "WW-OPTI": [990, 955],
-    "RKW-RI": [110, 1095],
-    "RKW-UC": [330, 1095],
-    "RKW-LLE": [550, 1095],
-    "RKW-SAL": [770, 1095],
-    "RKW-ML": [990, 1095]
-  };
+  var ROOT_LABEL = "Archbishop Dr. (h.c.mult.) Uwe A. E. Rosenkranz, MA, DD";
+  var EBENE_ORDER = [
+    "Inhaber",
+    "Grok-Bot-Ebene",
+    "Hermes-Ebene (lokal, ROSARY-ATLAS)",
+    "Gemini-Bereich (geplant)"
+  ];
+  var COLS = 4;
+  var VIEW_W = 1080;
   var reduced = false;
   try {
     reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -46,6 +28,40 @@
   var running = false;
   var lastTs = 0;
   var snapshot = null;
+  var ebeneFilter = "";
+
+  var AVATAR_BY_ID = {
+    "GB-RDIR": "./avatars/avatar-rdir.svg",
+    "GB-REGIE": "./avatars/avatar-regie.svg",
+    "GB-MATHE": "./avatars/avatar-agent.svg",
+    "GB-FIDELIO": "./avatars/avatar-fidelio.svg",
+    "GB-ARCHY": "./avatars/avatar-archy.svg",
+    "GB-DATEN": "./avatars/avatar-daten.svg",
+    "GB-BUECHER": "./avatars/avatar-buecher.svg",
+    "GB-MARVIN": "./avatars/Marvin-ROSARYX.jpg",
+    "GB-DOC": "./avatars/avatar-doc.svg",
+    "MT-ERN": "./avatars/avatar-ernaehrung.svg",
+    "MT-BEW": "./avatars/avatar-bewegung.svg",
+    "MT-SCHLAF": "./avatars/avatar-schlaf.svg",
+    "MT-EVI": "./avatars/avatar-evidenz.svg",
+    "MT-AF": "./avatars/avatar-mediteam.svg",
+    "AF-KULT": "./avatars/avatar-techbio.svg",
+    "SC-06": "./avatars/avatar-sc06.svg",
+    "WW-COCKPIT": "./avatars/avatar-cockpit.svg",
+    "UWE": "./avatars/avatar-person.svg",
+    "GSM": "./avatars/avatar-hermes.svg",
+    "GB-COS": "./avatars/avatar-leitung.svg",
+    "RS2": "./avatars/avatar-scout.svg",
+    "HERMES-COS": "./avatars/avatar-hermes-2.svg",
+    "ESG": "./avatars/avatar-uebersicht.svg",
+    "MAPS": "./avatars/avatar-karten.svg",
+    "WIKI": "./avatars/avatar-wiki.svg",
+    "LOOPS": "./avatars/avatar-koordination.svg",
+    "PC-1": "./avatars/avatar-tech.svg",
+    "PC-2": "./avatars/avatar-tech.svg",
+    "PC-3": "./avatars/avatar-tech.svg",
+    "PC-4": "./avatars/avatar-tech.svg"
+  };
 
   function el(name, attrs, parent) {
     var node = document.createElementNS(NS, name);
@@ -92,18 +108,84 @@
     return m;
   }
 
-  function avatarSize(agent) {
-    if (agent.cluster === "leitung") return 64;
-    if (agent.kind === "subagent" || agent.kind === "briefing" || agent.cluster === "rkw") return 48;
-    return 56;
+  function isRoot(agent) {
+    return !!agent && (agent.id === "UWE" || agent.label === ROOT_LABEL);
   }
 
-  function pathD(x1, y1, x2, y2) {
+  function ebeneOf(agent) {
+    return (agent && agent.ebene) || "Weitere";
+  }
+
+  function ebeneShort(name) {
+    if (name === "Inhaber") return "Inhaber";
+    if (name.indexOf("Grok") === 0) return "Grok-Bot";
+    if (name.indexOf("Hermes") === 0) return "Hermes";
+    if (name.indexOf("Gemini") === 0) return "Gemini";
+    return name;
+  }
+
+  function ebeneRank(name) {
+    var i = EBENE_ORDER.indexOf(name);
+    return i < 0 ? 50 : i;
+  }
+
+  function statusMeta(status) {
+    if (status === "wach") return { cls: "wach", text: "wach", stroke: "#3DDC84", dash: null, opacity: 1, pulse: true, dim: false };
+    if (status === "offen") return { cls: "offen", text: "offen", stroke: "#F0C14B", dash: null, opacity: 1, pulse: false, dim: false };
+    if (status === "geplant") return { cls: "geplant", text: "geplant", stroke: "#9A8F78", dash: "4 5", opacity: 0.78, pulse: false, dim: true };
+    return { cls: "schlaf", text: status === "schläft" || !status ? "schläft" : status, stroke: "#8A8678", dash: "5 5", opacity: 0.9, pulse: false, dim: false };
+  }
+
+  function edgeStyle(kind) {
+    if (kind === "watch") return { color: "#F0C14B", width: 3, opacity: 0.95, dash: null, marker: "url(#collab-arrow-watch)", particle: true, bow: 0.2 };
+    if (kind === "handoff") return { color: "#79C7FF", width: 2.6, opacity: 0.92, dash: null, marker: "url(#collab-arrow)", particle: true, bow: 0.18 };
+    if (kind === "loop") return { color: "#D7B4FF", width: 2.8, opacity: 0.95, dash: "8 4 2 4", marker: "url(#collab-arrow-loop)", particle: false, bow: 0.46 };
+    if (kind === "geplant") return { color: "#9A8F78", width: 2, opacity: 0.45, dash: "5 7", marker: "url(#collab-arrow-dim)", particle: false, bow: 0.16 };
+    if (kind === "ersetzt") return { color: "#A38A5C", width: 1.8, opacity: 0.75, dash: "2 5", marker: "url(#collab-arrow-dim)", particle: false, bow: 0.22 };
+    return { color: "#8A6A22", width: 1.8, opacity: 0.7, dash: null, marker: "url(#collab-arrow-link)", particle: false, bow: 0.12 };
+  }
+
+  function kindLabel(kind) {
+    if (kind === "handoff") return "Übergabe";
+    if (kind === "watch") return "Wachhund";
+    if (kind === "loop") return "Loop";
+    if (kind === "ersetzt") return "ersetzt";
+    if (kind === "geplant") return "geplant";
+    if (kind === "link") return "Verbindung";
+    return kind || "Kante";
+  }
+
+  function avatarOf(agent) {
+    if (agent.avatar) return agent.avatar;
+    if (AVATAR_BY_ID[agent.id]) return AVATAR_BY_ID[agent.id];
+    var kind = String(agent.kind || "");
+    var eb = ebeneOf(agent);
+    if (isRoot(agent) || kind.indexOf("Mensch") >= 0) return "./avatars/avatar-person.svg";
+    if (kind.indexOf("Scout") >= 0 || kind.indexOf("scout") >= 0) return "./avatars/avatar-scout.svg";
+    if (kind.indexOf("Dirigent") >= 0) return "./avatars/avatar-dirigent.svg";
+    if (kind.indexOf("Excellenz") >= 0) return "./avatars/avatar-exzellenz.svg";
+    if (agent.cluster === "mediteam" || kind.indexOf("subagent") >= 0) return "./avatars/avatar-mediteam.svg";
+    if (kind.indexOf("Loop") >= 0 || kind.indexOf("Trigger") >= 0) return "./avatars/avatar-koordination.svg";
+    if (eb.indexOf("Gemini") >= 0) return "./avatars/avatar-pilot.svg";
+    if (eb.indexOf("Hermes") >= 0) return "./avatars/avatar-hermes.svg";
+    if (kind.indexOf("PC") >= 0 || kind.indexOf("Laufzeit") >= 0) return "./avatars/avatar-tech.svg";
+    return "./avatars/avatar-agent.svg";
+  }
+
+  function avatarSize(agent) {
+    if (isRoot(agent)) return 72;
+    if (agent.cluster === "leitung" || agent.ebene === "Inhaber") return 58;
+    if (agent.status === "geplant") return 46;
+    return 50;
+  }
+
+  function pathD(x1, y1, x2, y2, bowK) {
     var dx = x2 - x1, dy = y2 - y1;
     var mx = (x1 + x2) / 2;
     var my = (y1 + y2) / 2;
     var len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var bow = Math.min(48, len * 0.18);
+    var k = bowK == null ? 0.18 : bowK;
+    var bow = Math.min(k > 0.3 ? 130 : 52, len * k);
     var cx = mx - (dy / len) * bow;
     var cy = my + (dx / len) * bow;
     return "M " + x1 + " " + y1 + " Q " + cx + " " + cy + " " + x2 + " " + y2;
@@ -118,10 +200,133 @@
     }
   }
 
+  function wrapLabel(text, maxChars) {
+    var words = String(text || "").split(" ");
+    var lines = [];
+    var cur = "";
+    words.forEach(function (w) {
+      if (!w) return;
+      var next = cur ? cur + " " + w : w;
+      if (cur && next.length > maxChars) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = next;
+      }
+    });
+    if (cur) lines.push(cur);
+    if (!lines.length) lines.push("");
+    return lines;
+  }
+
+  function labelLines(agent) {
+    if (isRoot(agent)) return [agent.label];
+    return wrapLabel(agent.label, 24);
+  }
+
+  function orderedAgents(agents) {
+    var bands = [];
+    agents.forEach(function (a) {
+      var eb = ebeneOf(a);
+      var band = null;
+      for (var i = 0; i < bands.length; i++) if (bands[i].eb === eb) band = bands[i];
+      if (!band) {
+        band = { eb: eb, clusters: [] };
+        bands.push(band);
+      }
+      var cl = a.cluster || "";
+      var row = null;
+      for (var j = 0; j < band.clusters.length; j++) if (band.clusters[j].name === cl) row = band.clusters[j];
+      if (!row) {
+        row = { name: cl, items: [] };
+        band.clusters.push(row);
+      }
+      row.items.push(a);
+    });
+    bands.sort(function (a, b) { return ebeneRank(a.eb) - ebeneRank(b.eb); });
+    var flat = [];
+    bands.forEach(function (band) {
+      band.clusters.forEach(function (cl) {
+        cl.items.forEach(function (a) { flat.push(a); });
+      });
+    });
+    return { bands: bands, flat: flat };
+  }
+
+  function layoutAgents(agents) {
+    var grouped = orderedAgents(agents);
+    var slots = {};
+    var bands = [];
+    var captions = [];
+    var colW = (VIEW_W - 80) / COLS;
+    var y = 16;
+    grouped.bands.forEach(function (band) {
+      var count = 0;
+      band.clusters.forEach(function (cl) { count += cl.items.length; });
+      y += 8;
+      bands.push({ title: band.eb, y: y + 16, count: count });
+      y += 34;
+      band.clusters.forEach(function (cl) {
+        if (cl.name && band.eb !== "Inhaber") {
+          captions.push({ text: cl.name, y: y + 16 });
+          y += 24;
+        }
+        var r = 0;
+        while (r < cl.items.length) {
+          var slice = cl.items.slice(r, r + COLS);
+          r += slice.length;
+          var maxLines = 1;
+          var rad = 28;
+          slice.forEach(function (a) {
+            var n = labelLines(a).length;
+            if (n > maxLines) maxLines = n;
+            var need = avatarSize(a) / 2 + (isRoot(a) ? 16 : 8);
+            if (need > rad) rad = need;
+          });
+          var cy = y + rad + 6;
+          var rowW = slice.length * colW;
+          var x0 = (VIEW_W - rowW) / 2 + colW / 2;
+          slice.forEach(function (a, idx) {
+            slots[a.id] = [x0 + idx * colW, cy];
+          });
+          y = cy + rad + 22 + maxLines * 18 + 14;
+        }
+      });
+      y += 12;
+    });
+    return { slots: slots, width: VIEW_W, height: Math.max(240, y + 16), bands: bands, captions: captions };
+  }
+
+  function marker(defs, id, fill) {
+    var m = el("marker", {
+      id: id,
+      viewBox: "0 0 10 10",
+      refX: 8,
+      refY: 5,
+      markerWidth: 7,
+      markerHeight: 7,
+      orient: "auto-start-reverse"
+    }, defs);
+    el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: fill }, m);
+  }
+
+  function shownAgents(data) {
+    var agents = data.agents || [];
+    if (!ebeneFilter) return agents;
+    return agents.filter(function (a) { return ebeneOf(a) === ebeneFilter; });
+  }
+
   function renderCluster(root, data) {
+    var gn = root.querySelector(".collab-grenznutzen");
+    if (gn) gn.remove();
     root.textContent = "";
     var agents = data.agents || [];
-    var interactions = data.interactions || [];
+    var shown = shownAgents(data);
+    var interactions = (data.interactions || []).filter(function (ix) {
+      var ids = {};
+      shown.forEach(function (a) { ids[a.id] = true; });
+      return ids[ix.from] && ids[ix.to];
+    });
     var map = byId(agents);
     if (root.classList.contains("collab-floating") && window.innerWidth >= 960) {
       root.classList.add("is-expanded");
@@ -142,62 +347,107 @@
     head.appendChild(btn);
     root.appendChild(head);
 
+    var count = document.createElement("p");
+    count.className = "collab-count";
+    textNode(shown.length + " von " + agents.length + " Knoten", count);
+    root.appendChild(count);
+
     var note = document.createElement("p");
     note.className = "collab-note";
     textNode(data.note || "", note);
     root.appendChild(note);
 
+    var filters = document.createElement("div");
+    filters.className = "collab-filters";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Ebene filtern");
+    var ebenen = [];
+    agents.forEach(function (a) {
+      var eb = ebeneOf(a);
+      if (ebenen.indexOf(eb) < 0) ebenen.push(eb);
+    });
+    ebenen.sort(function (a, b) { return ebeneRank(a) - ebeneRank(b); });
+    var filterDefs = [{ id: "", label: "Alle (" + agents.length + ")" }];
+    ebenen.forEach(function (eb) {
+      var n = 0;
+      agents.forEach(function (a) { if (ebeneOf(a) === eb) n += 1; });
+      filterDefs.push({ id: eb, label: ebeneShort(eb) + " (" + n + ")" });
+    });
+    filterDefs.forEach(function (def) {
+      var fb = document.createElement("button");
+      fb.type = "button";
+      fb.className = "collab-filter";
+      fb.setAttribute("data-ebene", def.id);
+      fb.setAttribute("aria-pressed", def.id === ebeneFilter ? "true" : "false");
+      textNode(def.label, fb);
+      fb.addEventListener("click", function () {
+        ebeneFilter = def.id;
+        renderCluster(root, snapshot || data);
+      });
+      filters.appendChild(fb);
+    });
+    root.appendChild(filters);
+
+    var hint = document.createElement("p");
+    hint.className = "collab-hint";
+    textNode("Ebene gruppiert die Karte und filtert Knoten samt Kanten innerhalb der Ebene.", hint);
+    root.appendChild(hint);
+
+    var lay = layoutAgents(shown);
     var stage = document.createElement("div");
     stage.className = "collab-stage";
     var svg = el("svg", {
-      viewBox: "0 0 " + VIEW.w + " " + VIEW.h,
+      viewBox: "0 0 " + lay.width + " " + lay.height,
       role: "img",
-      "aria-label": "Cluster der erweckten Agenten, Subagents und Bots mit simulierten Übergaben"
+      "aria-label": "Netzwerk der Rollen, " + shown.length + " Knoten",
+      "data-node-count": String(shown.length)
     }, stage);
     root.appendChild(stage);
 
     var defs = el("defs", null, svg);
-    el("marker", {
-      id: "collab-arrow",
-      viewBox: "0 0 10 10",
-      refX: 8,
-      refY: 5,
-      markerWidth: 7,
-      markerHeight: 7,
-      orient: "auto-start-reverse"
-    }, defs).appendChild(el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#79C7FF" }));
-    el("marker", {
-      id: "collab-arrow-watch",
-      viewBox: "0 0 10 10",
-      refX: 8,
-      refY: 5,
-      markerWidth: 7,
-      markerHeight: 7,
-      orient: "auto-start-reverse"
-    }, defs).appendChild(el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#F0C14B" }));
-
+    marker(defs, "collab-arrow", "#79C7FF");
+    marker(defs, "collab-arrow-watch", "#F0C14B");
+    marker(defs, "collab-arrow-loop", "#D7B4FF");
+    marker(defs, "collab-arrow-link", "#8A6A22");
+    marker(defs, "collab-arrow-dim", "#9A8F78");
     el("clipPath", { id: "collab-particle-clip" }, defs).appendChild(
       el("circle", { cx: "11", cy: "11", r: "11" })
     );
+
     var edgeLayer = el("g", { "class": "collab-edges" }, svg);
     var partLayer = el("g", { "class": "collab-particles", "aria-hidden": "true" }, svg);
     var nodeLayer = el("g", { "class": "collab-nodes" }, svg);
-    var title1 = el("text", {
-      x: "550", y: "28", "text-anchor": "middle",
-      fill: "#F0C14B", "font-size": "20", "font-weight": "700"
-    }, nodeLayer);
-    textNode("Grok-Bot Team", title1);
-    var title2 = el("text", {
-      x: "550", y: "745", "text-anchor": "middle",
-      fill: "#F0C14B", "font-size": "20", "font-weight": "700"
-    }, nodeLayer);
-    textNode("Wegweiser durch den digitalen Dschungel", title2);
-    var title3 = el("text", {
-      x: "550", y: "1048", "text-anchor": "middle",
-      fill: "#E6D7B3", "font-size": "16", "font-weight": "700"
-    }, nodeLayer);
-    textNode("RKW-Scouts (Codes)", title3);
 
+    lay.bands.forEach(function (band) {
+      var planned = band.title.indexOf("geplant") >= 0 || band.title.indexOf("Gemini") >= 0;
+      var title = el("text", {
+        x: "24",
+        y: String(band.y),
+        fill: planned ? "#C4B49A" : "#F0C14B",
+        "font-size": "18",
+        "font-weight": "700"
+      }, nodeLayer);
+      textNode(band.title + " · " + band.count, title);
+      el("line", {
+        x1: "24",
+        y1: String(band.y + 8),
+        x2: String(lay.width - 24),
+        y2: String(band.y + 8),
+        stroke: planned ? "#6A5A32" : "#8A6A22",
+        "stroke-width": "1",
+        "stroke-dasharray": planned ? "4 4" : null
+      }, nodeLayer);
+    });
+    (lay.captions || []).forEach(function (cap) {
+      var capText = el("text", {
+        x: "24",
+        y: String(cap.y),
+        fill: "#E6D7B3",
+        "font-size": "16",
+        "font-weight": "700"
+      }, nodeLayer);
+      textNode(cap.text, capText);
+    });
 
     pathsByKey = {};
     particles = [];
@@ -205,70 +455,78 @@
     interactions.forEach(function (ix, i) {
       var a = map[ix.from], b = map[ix.to];
       if (!a || !b) return;
-      var pa = SLOTS[a.id], pb = SLOTS[b.id];
+      var pa = lay.slots[a.id], pb = lay.slots[b.id];
       if (!pa || !pb) return;
-      var prominent = ix.kind === "handoff" || ix.kind === "watch";
-      var color = ix.kind === "watch" ? "#F0C14B" : (prominent ? "#79C7FF" : "#8A6A22");
-      var d = pathD(pa[0], pa[1], pb[0], pb[1]);
+      var style = edgeStyle(ix.kind);
+      var touchesPlanned = a.status === "geplant" || b.status === "geplant";
+      if (touchesPlanned && ix.kind === "handoff") {
+        style = {
+          color: "#79C7FF",
+          width: 1.8,
+          opacity: 0.38,
+          dash: "6 5",
+          marker: "url(#collab-arrow)",
+          particle: false,
+          bow: 0.16
+        };
+      }
+      var d = pathD(pa[0], pa[1], pb[0], pb[1], style.bow);
       var path = el("path", {
         d: d,
         fill: "none",
-        stroke: color,
-        "stroke-width": prominent ? 3.2 : 1.8,
-        "stroke-opacity": prominent ? 0.95 : 0.55,
-        "marker-end": ix.kind === "watch" ? "url(#collab-arrow-watch)" : "url(#collab-arrow)"
+        stroke: style.color,
+        "stroke-width": style.width,
+        "stroke-opacity": style.opacity,
+        "stroke-dasharray": style.dash,
+        "marker-end": style.marker,
+        "data-kind": ix.kind || "link"
       }, edgeLayer);
+      var tip = el("title", null, path);
+      var tipText = kindLabel(ix.kind) + ": " + (a.label || a.id) + " → " + (b.label || b.id);
+      if (ix.label) tipText += " · " + ix.label;
+      textNode(tipText, tip);
       var key = ix.from + "->" + ix.to + "#" + i;
       pathsByKey[key] = path;
-      if (ix.label && prominent) {
-        var LABEL_POS = {
-          "GB-RDIR->GB-FIDELIO": [200, 285],
-          "GB-FIDELIO->GB-ARCHY": [220, 348],
-          "GB-ARCHY->GB-RDIR": [250, 250],
-          "GB-REGIE->GB-RDIR": [500, 200],
-          "SC-06->GB-REGIE": [760, 100],
-          "GB-DATEN->M4": [680, 470],
-          "GB-REGIE->GB-MARVIN": [880, 310],
-          "WW-COCKPIT->WW-DSCHUNGEL": [550, 790],
-          "WW-DSCHUNGEL->WW-BALOO": [430, 880],
-          "WW-DSCHUNGEL->WW-MOGLI": [620, 900],
-          "WW-DSCHUNGEL->WW-MONIE": [650, 880],
-          "WW-DSCHUNGEL->WW-EDU": [820, 880],
-          "WW-DSCHUNGEL->WW-OPTI": [960, 880]
-        };
-        var posL = LABEL_POS[ix.from + "->" + ix.to];
-        if (!posL) {
-          var mid = midpoint(path);
-          posL = [mid.x, mid.y - 14];
-        }
+      var showLabel = ix.label && (ix.kind === "loop" || ix.kind === "ersetzt" || ix.kind === "geplant");
+      if (showLabel) {
+        var mid = midpoint(path);
+        try {
+          var lenL = path.getTotalLength();
+          var along = ix.kind === "geplant" ? 0.84 : (ix.kind === "ersetzt" ? 0.7 : (0.48 + (i % 2) * 0.08));
+          if (lenL) mid = path.getPointAtLength(lenL * along);
+        } catch (e) { /* keep midpoint */ }
         var label = el("text", {
-          x: posL[0],
-          y: posL[1],
+          x: mid.x,
+          y: mid.y - 12,
           "text-anchor": "middle",
-          fill: "#FFF8E8",
+          fill: style.color,
           "font-size": "16",
           "font-weight": "700",
           "paint-order": "stroke",
           stroke: "#120F0C",
-          "stroke-width": "5"
+          "stroke-width": "4"
         }, edgeLayer);
         textNode(ix.label, label);
       }
-      if (prominent) {
+      if (style.particle && !reduced) {
+        var href = avatarOf(a);
         var img = el("image", {
-          href: a.avatar,
+          href: href,
           width: 22,
           height: 22,
+          x: pa[0] - 11,
+          y: pa[1] - 11,
           "clip-path": "url(#collab-particle-clip)",
           "aria-hidden": "true"
         }, partLayer);
         el("circle", {
+          cx: pa[0],
+          cy: pa[1],
           r: 12,
           fill: "none",
-          stroke: color,
+          stroke: style.color,
           "stroke-width": 2
         }, partLayer);
-        // last child is the ring; keep refs on a particle record
         var ring = partLayer.lastChild;
         particles.push({
           key: key,
@@ -276,48 +534,65 @@
           speed: ix.kind === "watch" ? 0.00028 : 0.00042,
           img: img,
           ring: ring,
-          href: a.avatar
+          href: href
         });
       }
     });
 
-    agents.forEach(function (agent) {
-      var slot = SLOTS[agent.id];
+    shown.forEach(function (agent) {
+      var slot = lay.slots[agent.id];
       if (!slot) return;
       var size = avatarSize(agent);
-      var g = el("g", { transform: "translate(" + slot[0] + " " + slot[1] + ")" }, nodeLayer);
-      var awake = agent.status === "wach";
+      var meta = statusMeta(agent.status);
+      var rootNode = isRoot(agent);
+      var g = el("g", {
+        transform: "translate(" + slot[0] + " " + slot[1] + ")",
+        "class": "collab-node",
+        "data-id": agent.id,
+        "data-status": agent.status || "",
+        "data-ebene": ebeneOf(agent),
+        "data-root": rootNode ? "true" : "false",
+        opacity: meta.dim ? "0.8" : "1"
+      }, nodeLayer);
+      var gTitle = el("title", null, g);
+      textNode(agent.label + " — " + (agent.role || "") + " — " + meta.text + (agent.cluster ? " — " + agent.cluster : ""), gTitle);
+      if (rootNode) {
+        el("circle", {
+          r: size / 2 + 14,
+          fill: "none",
+          stroke: "#D4AF37",
+          "stroke-width": 2
+        }, g);
+      }
       el("circle", {
         r: size / 2 + 7,
-        fill: "none",
-        stroke: awake ? "#3DDC84" : "#8A8678",
-        "stroke-width": 4,
-        "stroke-dasharray": awake ? "0" : "5 5",
-        "class": awake ? "collab-pulse" : ""
+        fill: meta.dim ? "#1A1611" : "#241C14",
+        stroke: meta.stroke,
+        "stroke-width": rootNode ? 5 : 4,
+        "stroke-dasharray": meta.dash,
+        "class": meta.pulse ? "collab-pulse" : ""
       }, g);
-      if (awake) {
+      if (meta.pulse && !reduced) {
         var glow = el("circle", {
           r: size / 2 + 11,
           fill: "none",
-          stroke: "#3DDC84",
+          stroke: meta.stroke,
           "stroke-width": 2,
           opacity: "0.45",
           "class": "collab-pulse"
         }, g);
-        if (!reduced) {
-          var anim = el("animate", {
-            attributeName: "r",
-            values: (size / 2 + 9) + ";" + (size / 2 + 15) + ";" + (size / 2 + 9),
-            dur: "2.4s",
-            repeatCount: "indefinite"
-          }, glow);
-        }
+        el("animate", {
+          attributeName: "r",
+          values: (size / 2 + 9) + ";" + (size / 2 + 15) + ";" + (size / 2 + 9),
+          dur: "2.4s",
+          repeatCount: "indefinite"
+        }, glow);
       }
-      var clipId = "collab-clip-" + agent.id;
+      var clipId = "collab-clip-" + String(agent.id).replace(/[^A-Za-z0-9_-]/g, "_");
       var cp = el("clipPath", { id: clipId, clipPathUnits: "userSpaceOnUse" }, defs);
       el("circle", { r: String(size / 2) }, cp);
       el("image", {
-        href: agent.avatar,
+        href: avatarOf(agent),
         x: -size / 2,
         y: -size / 2,
         width: size,
@@ -325,21 +600,22 @@
         "clip-path": "url(#" + clipId + ")",
         "aria-label": agent.label
       }, g);
+      var lines = labelLines(agent);
       var name = el("text", {
         y: size / 2 + 20,
         "text-anchor": "middle",
-        fill: "#FFF8E8",
-        "font-size": "18",
+        fill: rootNode ? "#F0C14B" : (meta.dim ? "#D9C9A3" : "#FFF8E8"),
+        "font-size": "16",
         "font-weight": "700"
       }, g);
-      textNode(agent.label, name);
-      var role = el("text", {
-        y: size / 2 + 38,
-        "text-anchor": "middle",
-        fill: "#E6D7B3",
-        "font-size": "16"
-      }, g);
-      textNode(agent.role, role);
+      if (rootNode) {
+        textNode(agent.label, name);
+      } else {
+        lines.forEach(function (line, li) {
+          var ts = el("tspan", { x: "0", dy: li === 0 ? "0" : "18" }, name);
+          textNode(li < lines.length - 1 ? line + " " : line, ts);
+        });
+      }
     });
 
     var legend = document.createElement("ul");
@@ -347,11 +623,17 @@
     legend.setAttribute("aria-label", "Legende");
     [
       ["wach", "wach"],
+      ["offen", "offen"],
       ["schlaf", "schläft"],
+      ["geplant", "geplant (gestrichelt, gedimmt)"],
+      ["link", "Verbindung"],
       ["handoff", "Übergabe (Avatar wandert)"],
       ["watch", "Wachhund"],
+      ["loop", "Loop"],
+      ["ersetzt", "ersetzt"],
+      ["kante-geplant", "Kante geplant (gestrichelt, gedimmt)"],
       ["sub", "Subagent"],
-      ["scout", "RKW-Scout"]
+      ["scout", "Scout"]
     ].forEach(function (row) {
       var li = document.createElement("li");
       var sw = document.createElement("span");
@@ -366,24 +648,67 @@
     var list = document.createElement("ul");
     list.className = "collab-list";
     list.setAttribute("aria-label", "Status der Rollen");
-    agents.forEach(function (agent) {
+    var lastEb = "";
+    var lastCl = "";
+    orderedAgents(shown).flat.forEach(function (agent) {
+      var eb = ebeneOf(agent);
+      if (eb !== lastEb) {
+        var band = document.createElement("li");
+        band.className = "collab-band";
+        textNode(eb, band);
+        list.appendChild(band);
+        lastEb = eb;
+        lastCl = "";
+      }
+      var cl = agent.cluster || "";
+      if (cl && cl !== lastCl) {
+        var sub = document.createElement("li");
+        sub.className = "collab-band sub";
+        textNode(cl, sub);
+        list.appendChild(sub);
+        lastCl = cl;
+      }
       var li = document.createElement("li");
       var img = document.createElement("img");
-      img.src = agent.avatar;
+      img.src = avatarOf(agent);
       img.alt = "";
       img.width = 32;
       img.height = 32;
       li.appendChild(img);
       var lab = document.createElement("span");
-      textNode(agent.label + " · " + agent.role, lab);
+      textNode(agent.label + " · " + (agent.role || ""), lab);
       li.appendChild(lab);
+      var meta = statusMeta(agent.status);
       var pill = document.createElement("span");
-      pill.className = "collab-pill " + (agent.status === "wach" ? "wach" : "schlaf");
-      textNode(agent.status === "wach" ? "wach" : "schläft", pill);
+      pill.className = "collab-pill " + meta.cls;
+      textNode(meta.text, pill);
       li.appendChild(pill);
       list.appendChild(li);
     });
     root.appendChild(list);
+
+    var rel = document.createElement("details");
+    rel.className = "collab-rels";
+    rel.open = true;
+    var sum = document.createElement("summary");
+    textNode("Beziehungen (" + interactions.length + ")", sum);
+    rel.appendChild(sum);
+    var relList = document.createElement("ul");
+    interactions.forEach(function (ix) {
+      var a = map[ix.from], b = map[ix.to];
+      var li = document.createElement("li");
+      var lab = document.createElement("span");
+      textNode((a && a.label || ix.from) + " → " + (b && b.label || ix.to), lab);
+      if (ix.label) textNode(" · " + ix.label, lab);
+      li.appendChild(lab);
+      var kind = document.createElement("span");
+      kind.className = "collab-kind " + (ix.kind || "link");
+      textNode(kindLabel(ix.kind), kind);
+      li.appendChild(kind);
+      relList.appendChild(li);
+    });
+    rel.appendChild(relList);
+    root.appendChild(rel);
 
     btn.addEventListener("click", function () {
       if (root.classList.contains("collab-floating")) {
@@ -393,6 +718,12 @@
         btn.textContent = on ? "Kleiner" : "Größer";
       }
     });
+
+    if (gn) {
+      var stageEl = root.querySelector(".collab-stage");
+      if (stageEl) root.insertBefore(gn, stageEl);
+      else root.appendChild(gn);
+    }
   }
 
   function tick(ts) {

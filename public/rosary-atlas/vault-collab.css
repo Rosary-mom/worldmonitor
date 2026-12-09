@@ -7,9 +7,12 @@
   --collab-gold: #F0C14B;
   --collab-line: #8A6A22;
   --collab-wach: #3DDC84;
+  --collab-offen: #F0C14B;
   --collab-schlaf: #8A8678;
+  --collab-geplant: #9A8F78;
   --collab-handoff: #79C7FF;
   --collab-watch: #F0C14B;
+  --collab-loop: #D7B4FF;
   --collab-border: #D4AF37;
 }
 
@@ -80,8 +83,47 @@
   display: block;
   width: 100%;
   height: auto;
-  min-height: 860px;
+  min-height: 0;
   max-height: none;
+}
+
+.collab-count {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+}
+
+.collab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+
+.collab-filter {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+  background: transparent;
+  border: 2px solid var(--collab-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.collab-filter[aria-pressed="true"] {
+  background: var(--collab-gold);
+  color: #1A1611;
+  border-color: #FFF8E8;
+}
+
+.collab-hint {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--collab-muted);
 }
 
 .collab-legend {
@@ -111,9 +153,32 @@
 }
 
 .collab-swatch.wach { background: var(--collab-wach); }
+.collab-swatch.offen { background: var(--collab-offen); }
 .collab-swatch.schlaf { background: var(--collab-schlaf); }
+.collab-swatch.geplant {
+  background: transparent;
+  border: 2px dashed var(--collab-geplant);
+  opacity: 0.9;
+}
 .collab-swatch.handoff { background: var(--collab-handoff); border-radius: 3px; }
 .collab-swatch.watch { background: var(--collab-watch); border-radius: 3px; }
+.collab-swatch.link { background: var(--collab-line); border-radius: 3px; }
+.collab-swatch.loop {
+  background: transparent;
+  border: 2px dashed var(--collab-loop);
+  border-radius: 3px;
+}
+.collab-swatch.ersetzt {
+  background: transparent;
+  border: 2px dotted #A38A5C;
+  border-radius: 3px;
+}
+.collab-swatch.kante-geplant {
+  background: transparent;
+  border: 2px dashed var(--collab-geplant);
+  border-radius: 3px;
+  opacity: 0.75;
+}
 .collab-swatch.sub { background: #6EA8C9; }
 .collab-swatch.scout { background: #3D7A4A; }
 
@@ -156,7 +221,67 @@
 }
 
 .collab-pill.wach { color: var(--collab-wach); }
+.collab-pill.offen { color: var(--collab-offen); }
 .collab-pill.schlaf { color: var(--collab-schlaf); }
+.collab-pill.geplant { color: var(--collab-geplant); border-style: dashed; }
+
+.collab-band {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+}
+
+.collab-band.sub {
+  margin-top: 2px;
+  font-weight: 600;
+  color: var(--collab-muted);
+}
+
+.collab-rels {
+  margin-top: 12px;
+}
+
+.collab-rels summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--collab-gold);
+}
+
+.collab-rels ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.collab-rels li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--collab-ink);
+}
+
+.collab-kind {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--collab-line);
+}
+
+.collab-kind.handoff { color: var(--collab-handoff); }
+.collab-kind.watch { color: var(--collab-watch); }
+.collab-kind.loop { color: var(--collab-loop); }
+.collab-kind.geplant { color: var(--collab-geplant); }
+.collab-kind.ersetzt { color: #A38A5C; }
 
 .collab-overlay {
   position: absolute;
@@ -180,7 +305,7 @@
 }
 
 .collab-floating.is-expanded {
-  width: min(920px, calc(100% - 24px));
+  width: min(1120px, calc(100% - 24px));
   max-height: calc(100% - 24px);
 }
 

@@ -69,4 +69,3 @@ Stand nach Freigabe 26.11.2026, 18:04 (Europe/Berlin). 50 Knoten in Organigramm 
 - Grok-Bot-Team: **AlphaFold-Kulturen** (SLEEPING).
 - RKW-Wegweiser: Dschungelbuch, Baloo, Mogli, Monie, EDUCATION, Opti-Steer (SLEEPING; Cockpit bleibt L1).
 - RKW-Scouts: RI, UC, LLE, SAL, ML (SLEEPING, Wecken nur nach Ja).
-

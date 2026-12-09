@@ -809,6 +809,12 @@
     },
     {
       "from": "GB-MATHE",
+      "to": "SC-06",
+      "label": "koordiniert",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-MATHE",
       "to": "GB-REGIE",
       "label": "Inhalte für Produkte",
       "kind": "handoff"

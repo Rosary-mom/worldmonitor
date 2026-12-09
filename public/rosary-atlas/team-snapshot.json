@@ -65,7 +65,7 @@
       "role": "Watchdog, befördert am 09.12. (neue Skills). Im Organigramm vom 09.11. stand „Sicherheitsstelle“. Ein Knoten für SC-06 und Rosary2 (Entscheidung Uwe, 09.12.); Rechner: PC-3 (Porzellanladen) laut SC-06-Heartbeat-Daten, wach, mit Heartbeat. Arbeitet mit der Vercel-App und besonders mit Mathe-Prof. Bisher: Wachhund/Prüfer: Prüfaufträge, Evidenz- und Sicherheitsprüfungen, Internet-Scans nach neuen Ansätzen; ersetzt Daten-Scout; arbeitet eng mit Mathe-Prof",
       "kind": "scout",
       "status": "wach",
-      "avatar": "/workspace/rosary-atlas-vault/assets/avatars/rosary2.png",
+      "avatar": "./avatars/rosary2-wedelt-256.gif",
       "vaultId": null,
       "cluster": "watch",
       "ebene": "Grok-Bot-Ebene"

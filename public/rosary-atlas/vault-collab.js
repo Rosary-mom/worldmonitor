@@ -165,7 +165,12 @@
     return src;
   }
 
+  var ROSARY2_GIF = "./avatars/rosary2-wedelt-256.gif";
+  var ROSARY2_STILL = "./avatars/rosary2-still-256.png";
+  var ROSARY2_ALT = "Avatar von Rosary2, dem Mathe-Watchdog, mit wedelndem Schwanz";
+
   function avatarOf(agent) {
+    if (agent.id === "SC-06" && reduced) return ROSARY2_STILL;
     var given = publicAvatar(agent.avatar);
     if (given) return given;
     if (AVATAR_BY_ID[agent.id]) return AVATAR_BY_ID[agent.id];
@@ -188,6 +193,37 @@
     if (agent.cluster === "leitung" || agent.ebene === "Inhaber") return 58;
     if (agent.status === "geplant") return 46;
     return 50;
+  }
+
+  function rosary2Picture(px) {
+    var xhtml = "http://www.w3.org/1999/xhtml";
+    var pic = document.createElementNS(xhtml, "picture");
+    var source = document.createElementNS(xhtml, "source");
+    source.setAttribute("srcset", ROSARY2_STILL);
+    source.setAttribute("media", "(prefers-reduced-motion: reduce)");
+    var img = document.createElementNS(xhtml, "img");
+    img.setAttribute("src", ROSARY2_GIF);
+    img.setAttribute("alt", ROSARY2_ALT);
+    img.setAttribute("width", String(px));
+    img.setAttribute("height", String(px));
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    img.style.borderRadius = "50%";
+    img.style.display = "block";
+    pic.appendChild(source);
+    pic.appendChild(img);
+    return pic;
+  }
+
+  function appendRosary2(parent, size) {
+    var fo = el("foreignObject", {
+      x: -size / 2,
+      y: -size / 2,
+      width: size,
+      height: size
+    }, parent);
+    fo.appendChild(rosary2Picture(size));
   }
 
   function pathD(x1, y1, x2, y2, bowK) {
@@ -638,18 +674,22 @@
           repeatCount: "indefinite"
         }, glow);
       }
-      var clipId = "collab-clip-" + String(agent.id).replace(/[^A-Za-z0-9_-]/g, "_");
-      var cp = el("clipPath", { id: clipId, clipPathUnits: "userSpaceOnUse" }, defs);
-      el("circle", { r: String(size / 2) }, cp);
-      el("image", {
-        href: avatarOf(agent),
-        x: -size / 2,
-        y: -size / 2,
-        width: size,
-        height: size,
-        "clip-path": "url(#" + clipId + ")",
-        "aria-label": agent.label
-      }, g);
+      if (agent.id === "SC-06") {
+        appendRosary2(g, size);
+      } else {
+        var clipId = "collab-clip-" + String(agent.id).replace(/[^A-Za-z0-9_-]/g, "_");
+        var cp = el("clipPath", { id: clipId, clipPathUnits: "userSpaceOnUse" }, defs);
+        el("circle", { r: String(size / 2) }, cp);
+        el("image", {
+          href: avatarOf(agent),
+          x: -size / 2,
+          y: -size / 2,
+          width: size,
+          height: size,
+          "clip-path": "url(#" + clipId + ")",
+          "aria-label": agent.label
+        }, g);
+      }
       var lines = labelLines(agent);
       var name = el("text", {
         y: size / 2 + 20,
@@ -720,12 +760,16 @@
         lastCl = cl;
       }
       var li = document.createElement("li");
-      var img = document.createElement("img");
-      img.src = avatarOf(agent);
-      img.alt = "";
-      img.width = 32;
-      img.height = 32;
-      li.appendChild(img);
+      if (agent.id === "SC-06") {
+        li.appendChild(rosary2Picture(32));
+      } else {
+        var img = document.createElement("img");
+        img.src = avatarOf(agent);
+        img.alt = "";
+        img.width = 32;
+        img.height = 32;
+        li.appendChild(img);
+      }
       var lab = document.createElement("span");
       textNode(agent.label + " · " + (agent.role || ""), lab);
       li.appendChild(lab);

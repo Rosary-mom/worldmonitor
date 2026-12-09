@@ -356,6 +356,22 @@
     btn.setAttribute("aria-pressed", expanded ? "true" : "false");
     textNode(root.classList.contains("collab-floating") ? (expanded ? "Kleiner" : "Größer") : "Cluster", btn);
     head.appendChild(btn);
+    var klangBtn = document.createElement("button");
+    klangBtn.type = "button";
+    klangBtn.id = "collab-klang";
+    klangBtn.className = "collab-klang";
+    var klangOn = window.VaultKlang && window.VaultKlang.isEnabled();
+    klangBtn.setAttribute("aria-pressed", klangOn ? "true" : "false");
+    klangBtn.setAttribute("aria-label", "Klang");
+    textNode(klangOn ? "Klang an" : "Klang", klangBtn);
+    klangBtn.addEventListener("click", function () {
+      if (!window.VaultKlang) return;
+      window.VaultKlang.toggle();
+      var on = window.VaultKlang.isEnabled();
+      klangBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      klangBtn.textContent = on ? "Klang an" : "Klang";
+    });
+    head.appendChild(klangBtn);
     root.appendChild(head);
 
     var count = document.createElement("p");
@@ -394,6 +410,7 @@
       fb.addEventListener("click", function () {
         ebeneFilter = def.id;
         renderCluster(root, snapshot || data);
+        if (window.VaultKlang) window.VaultKlang.playEbene(def.id);
       });
       filters.appendChild(fb);
     });
@@ -567,8 +584,26 @@
         "data-status": agent.status || "",
         "data-ebene": ebeneOf(agent),
         "data-root": rootNode ? "true" : "false",
+        tabindex: "0",
+        role: "button",
+        "aria-label": agent.label + ". " + (agent.role || agent.kind || ""),
         opacity: meta.dim ? "0.8" : "1"
       }, nodeLayer);
+      g.addEventListener("pointerenter", function (ev) {
+        if (ev.pointerType && ev.pointerType !== "mouse") return;
+        if (window.VaultKlang) window.VaultKlang.playNode(agent.id);
+      });
+      g.addEventListener("pointerdown", function () {
+        if (window.VaultKlang) window.VaultKlang.playNode(agent.id, true);
+      });
+      g.addEventListener("focus", function () {
+        if (window.VaultKlang) window.VaultKlang.playNode(agent.id);
+      });
+      g.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        ev.preventDefault();
+        if (window.VaultKlang) window.VaultKlang.playNode(agent.id, true);
+      });
       var gTitle = el("title", null, g);
       textNode(agent.label + " — " + (agent.role || "") + " — " + meta.text + (agent.cluster ? " — " + agent.cluster : ""), gTitle);
       if (rootNode) {

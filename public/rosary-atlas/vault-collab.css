@@ -72,6 +72,44 @@
   color: var(--collab-gold);
 }
 
+.collab-klang {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+  background: transparent;
+  border: 2px solid var(--collab-line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.collab-klang[aria-pressed="true"] {
+  background: var(--collab-gold);
+  color: #1A1611;
+  border-color: #FFF8E8;
+}
+
+.collab-klang:focus-visible,
+.collab-filter:focus-visible,
+.collab-toggle:focus-visible {
+  outline: 3px solid #FFF8E8;
+  outline-offset: 2px;
+}
+
+.collab-node {
+  cursor: pointer;
+}
+
+.collab-node:focus {
+  outline: none;
+}
+
+.collab-node:focus-visible {
+  outline: 3px solid #F0C14B;
+  outline-offset: 3px;
+}
+
 .collab-stage {
   width: 100%;
   overflow: auto;

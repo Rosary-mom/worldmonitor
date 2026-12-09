@@ -158,8 +158,16 @@
     return kind || "Kante";
   }
 
+  function publicAvatar(src) {
+    if (!src) return null;
+    if (src.indexOf("avatar-cockpit.svg") >= 0) return "./avatars/avatar-cockpit.svg";
+    if (src.indexOf("/workspace/") === 0) return null;
+    return src;
+  }
+
   function avatarOf(agent) {
-    if (agent.avatar) return agent.avatar;
+    var given = publicAvatar(agent.avatar);
+    if (given) return given;
     if (AVATAR_BY_ID[agent.id]) return AVATAR_BY_ID[agent.id];
     var kind = String(agent.kind || "");
     var eb = ebeneOf(agent);

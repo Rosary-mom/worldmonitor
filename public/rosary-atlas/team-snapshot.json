@@ -2,7 +2,7 @@
   "generated": "2026-12-09",
   "timezone": "Europe/Berlin",
   "title": "KI-Netzwerk Rosary – Zusammenarbeit (ENTWURF)",
-  "note": "ENTWURF des Chief of Staff. Gleiches Format wie window.TEAM_SNAPSHOT im ROSARY-ATLAS Vault-Graph. Nicht eingebaut. Keine Klarnamen außer Inhaber, keine Schlüssel, keine Gesundheitsdaten.",
+  "note": "ENTWURF des Chief of Staff. Gleiches Format wie window.TEAM_SNAPSHOT im ROSARY-ATLAS Vault-Graph. Nicht eingebaut. Klarnamen und Avatare der Agenten laut Uwe (09.12.), keine Schlüssel, keine Gesundheitsdaten. Design: Bordeaux-Glut ist das offizielle Design für alle Bots, Agenten und Subagenten, auch RKW-Cockpit und Dschungelbuch-Bereich (Uwe, 09.12.2026); siehe Designnotiz _Design-Bordeaux-Glut.",
   "agents": [
     {
       "id": "UWE",
@@ -60,12 +60,12 @@
       "ebene": "Grok-Bot-Ebene"
     },
     {
-      "id": "RS2",
-      "label": "Rosary2",
-      "role": "Watchdog (befördert 09.12., neue Skills). Bisher: Wachhund/Prüfer: Prüfaufträge, Evidenz- und Sicherheitsprüfungen, Internet-Scans nach neuen Ansätzen; ersetzt Daten-Scout; arbeitet eng mit Mathe-Prof",
+      "id": "SC-06",
+      "label": "SC-06 • Rosary2 · Watchdog",
+      "role": "Watchdog, befördert am 09.12. (neue Skills). Im Organigramm vom 09.11. stand „Sicherheitsstelle“. Ein Knoten für SC-06 und Rosary2 (Entscheidung Uwe, 09.12.); Rechner: PC-3 (Porzellanladen) laut SC-06-Heartbeat-Daten, wach, mit Heartbeat. Arbeitet mit der Vercel-App und besonders mit Mathe-Prof. Bisher: Wachhund/Prüfer: Prüfaufträge, Evidenz- und Sicherheitsprüfungen, Internet-Scans nach neuen Ansätzen; ersetzt Daten-Scout; arbeitet eng mit Mathe-Prof",
       "kind": "scout",
       "status": "wach",
-      "avatar": null,
+      "avatar": "/workspace/rosary-atlas-vault/assets/avatars/rosary2.png",
       "vaultId": null,
       "cluster": "watch",
       "ebene": "Grok-Bot-Ebene"
@@ -194,7 +194,7 @@
     {
       "id": "GB-DATEN",
       "label": "Daten-Scout",
-      "role": "Evidenz-/Datenprüfung und wöchentlicher Agent-Search-Bericht; am 07.12. durch Rosary2 abgelöst",
+      "role": "Evidenz-/Datenprüfung und wöchentlicher Agent-Search-Bericht; am 07.12. durch SC-06 • Rosary2 · Watchdog abgelöst",
       "kind": "scout",
       "status": "schläft",
       "avatar": null,
@@ -216,7 +216,7 @@
     {
       "id": "MT-EVI",
       "label": "MediTeam Evidenzprüfer",
-      "role": "Evidenzprüfung für das MediTeam; am 30.11. durch Chief of Staff und Rosary2 ersetzt",
+      "role": "Evidenzprüfung für das MediTeam; am 30.11. durch Chief of Staff und SC-06 • Rosary2 · Watchdog ersetzt",
       "kind": "subagent",
       "status": "schläft",
       "avatar": null,
@@ -237,11 +237,11 @@
     },
     {
       "id": "WW-COCKPIT",
-      "label": "Cockpit (RKW-Cockpit)",
+      "label": "RKW-Cockpit",
       "role": "Zentrales Cockpit der Hermes-Ebene = RKW-Cockpit (laut Uwe, 11:01: gehört mit Uwes Agenten zum Agentenschwarm der Hermes-Ebene). Verbunden mit Sync Master, Dirigenten (Bogen „Vault Loop“) und Pfeilen zu MAPS und WIKI. Im Cockpit laufen Regie als GB-REGIE und der Grok Regiedirektor als GB-RDIR (beide wach). Hermes läuft lokal auf Porzellanladen; Sync über Rosenkranz-PC, K2 und Porzellanladen. Wach/schläft: manuell durch Uwe oder automatisch",
       "kind": "agent",
       "status": "offen",
-      "avatar": null,
+      "avatar": "/workspace/pub-wm/public/rosary-atlas/avatars/avatar-cockpit.svg",
       "vaultId": "Wegweiser/Cockpit.md",
       "cluster": "wegweiser",
       "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
@@ -249,7 +249,7 @@
     {
       "id": "EX-01",
       "label": "EX-01",
-      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Excellenz",
       "status": "offen",
       "avatar": null,
@@ -260,7 +260,7 @@
     {
       "id": "EX-02",
       "label": "EX-02",
-      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Excellenz",
       "status": "offen",
       "avatar": null,
@@ -271,7 +271,7 @@
     {
       "id": "EX-03",
       "label": "EX-03",
-      "role": "Excellenz; Kürzel absichtlich anonymisiert; manuell gesetzt / kein Live-Heartbeat. Nur Heartbeat: schlafend, ohne PC; fehlt in der Organigramm-Liste (dort EX-01, EX-02, EX-04)",
+      "role": "Excellenz; Klarname folgt (organigramm.yaml auf K2); manuell gesetzt / kein Live-Heartbeat. Nur Heartbeat: schlafend, ohne PC; fehlt in der Organigramm-Liste (dort EX-01, EX-02, EX-04)",
       "kind": "Excellenz",
       "status": "schläft",
       "avatar": null,
@@ -282,7 +282,7 @@
     {
       "id": "EX-04",
       "label": "EX-04",
-      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Excellenz",
       "status": "offen",
       "avatar": null,
@@ -304,7 +304,7 @@
     {
       "id": "DIR-02",
       "label": "DIR-02",
-      "role": "Zweiter Dirigent im Cockpit; schläft, kein Heartbeat (Regie/Regiedirektor, 09.12.); manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Zweiter Dirigent im Cockpit; schläft, kein Heartbeat (Regie/Regiedirektor, 09.12.); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Dirigent",
       "status": "schläft",
       "avatar": null,
@@ -315,7 +315,7 @@
     {
       "id": "SC-01",
       "label": "SC-01",
-      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Scout",
       "status": "schläft",
       "avatar": null,
@@ -326,7 +326,7 @@
     {
       "id": "SC-02",
       "label": "SC-02",
-      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Scout",
       "status": "schläft",
       "avatar": null,
@@ -337,7 +337,7 @@
     {
       "id": "SC-03",
       "label": "SC-03",
-      "role": "Scout im Cockpit; auf dem Screenshot ausgegraut; manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Scout im Cockpit; auf dem Screenshot ausgegraut; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Scout",
       "status": "schläft",
       "avatar": null,
@@ -348,7 +348,7 @@
     {
       "id": "SC-04",
       "label": "SC-04",
-      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Scout",
       "status": "schläft",
       "avatar": null,
@@ -359,7 +359,7 @@
     {
       "id": "SC-05",
       "label": "SC-05",
-      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Scout",
       "status": "schläft",
       "avatar": null,
@@ -368,20 +368,9 @@
       "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
     },
     {
-      "id": "SC-06",
-      "label": "SC-06",
-      "role": "Scout im Cockpit; auf PC-3, wach, mit Heartbeat; Kürzel absichtlich anonymisiert",
-      "kind": "scout",
-      "status": "wach",
-      "avatar": null,
-      "vaultId": "Scouts/SC-06.md",
-      "cluster": "watch",
-      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
-    },
-    {
       "id": "SC-07",
       "label": "SC-07",
-      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Kürzel absichtlich anonymisiert",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
       "kind": "Scout",
       "status": "schläft",
       "avatar": null,
@@ -447,7 +436,7 @@
     {
       "id": "PC-1",
       "label": "PC-1",
-      "role": "Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
+      "role": "Rosenkranz-PC (laut Uwe, 09.12.); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
       "kind": "PC",
       "status": "offen",
       "avatar": null,
@@ -458,7 +447,7 @@
     {
       "id": "PC-2",
       "label": "PC-2",
-      "role": "Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
+      "role": "K2 (laut Uwe, 09.12.); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
       "kind": "PC",
       "status": "offen",
       "avatar": null,
@@ -469,7 +458,7 @@
     {
       "id": "PC-3",
       "label": "PC-3",
-      "role": "Rechner im Heimnetz (Multi-PC Sync via grok-build-sync). Der AWAKE-Loop ist der PC-Heartbeat von PC-3 und läuft; er meldet nur den PC, nicht die Agenten (Uwe, 11:06)",
+      "role": "Porzellanladen, Büro unten (laut Uwe, 09.12.); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync). Der AWAKE-Loop ist der PC-Heartbeat von PC-3 und läuft; er meldet nur den PC, nicht die Agenten (Uwe, 11:06)",
       "kind": "PC",
       "status": "wach",
       "avatar": null,
@@ -480,7 +469,7 @@
     {
       "id": "PC-4",
       "label": "PC-4",
-      "role": "Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
+      "role": "Zuordnung noch unbekannt (Uwe, 09.12.: „weiß ich gerade nicht“); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
       "kind": "PC",
       "status": "offen",
       "avatar": null,
@@ -689,7 +678,7 @@
     {
       "id": "VERCEL",
       "label": "Vercel-App",
-      "role": "App, mit der Rosary2 (Watchdog) arbeitet",
+      "role": "App, mit der SC-06 • Rosary2 · Watchdog arbeitet",
       "kind": "App",
       "status": "offen",
       "avatar": null,
@@ -742,7 +731,7 @@
     },
     {
       "from": "GB-RDIR",
-      "to": "RS2",
+      "to": "SC-06",
       "label": "instruiert",
       "kind": "link"
     },
@@ -807,14 +796,14 @@
       "kind": "handoff"
     },
     {
-      "from": "RS2",
+      "from": "SC-06",
       "to": "GB-MATHE",
       "label": "Funde/Prüfergebnisse",
       "kind": "handoff"
     },
     {
       "from": "GB-MATHE",
-      "to": "RS2",
+      "to": "SC-06",
       "label": "Prüfaufträge",
       "kind": "handoff"
     },
@@ -880,27 +869,27 @@
     },
     {
       "from": "GB-DATEN",
-      "to": "RS2",
+      "to": "SC-06",
       "label": "ersetzt durch",
-      "kind": "ersetzt"
+      "kind": "link"
     },
     {
       "from": "HERMES-COS",
       "to": "GB-COS",
       "label": "ersetzt durch",
-      "kind": "ersetzt"
+      "kind": "link"
     },
     {
       "from": "MT-EVI",
-      "to": "RS2",
+      "to": "SC-06",
       "label": "ersetzt durch",
-      "kind": "ersetzt"
+      "kind": "link"
     },
     {
       "from": "MT-EVI",
       "to": "GB-COS",
       "label": "ersetzt durch",
-      "kind": "ersetzt"
+      "kind": "link"
     },
     {
       "from": "GSM",
@@ -942,178 +931,178 @@
       "from": "TRIG-M",
       "to": "WW-COCKPIT",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "EX-01",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "EX-02",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "EX-03",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "EX-04",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "DIR-01",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "DIR-02",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-01",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-02",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-03",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-04",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-05",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-06",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-M",
       "to": "SC-07",
       "label": "manuell (Uwe)",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "WW-COCKPIT",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "EX-01",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "EX-02",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "EX-03",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "EX-04",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "DIR-01",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "DIR-02",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-01",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-02",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-03",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-04",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-05",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-06",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
       "from": "TRIG-A",
       "to": "SC-07",
       "label": "automatisch",
-      "kind": "trigger"
+      "kind": "link"
     },
     {
-      "from": "RS2",
+      "from": "SC-06",
       "to": "GB-MATHE",
       "label": "Zusammenarbeit",
       "kind": "link"
     },
     {
-      "from": "RS2",
+      "from": "SC-06",
       "to": "VERCEL",
       "label": "arbeitet mit",
       "kind": "link"
@@ -1122,7 +1111,7 @@
       "from": "GB-BUECHER",
       "to": "GB-ARCHY",
       "label": "Zusammenarbeit (geplant)",
-      "kind": "geplant"
+      "kind": "link"
     },
     {
       "from": "GB-REGIE",
@@ -1134,7 +1123,7 @@
       "from": "UWE",
       "to": "GEMINI",
       "label": "geplant",
-      "kind": "geplant"
+      "kind": "link"
     },
     {
       "from": "GB-COS",

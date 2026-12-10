@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-09",
-  "stand": "Mi 09.12.2026, 08:10 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 253100,
-  "summe_label": "253.100 €",
+  "datum": "2026-12-10",
+  "stand": "Do 10.12.2026, 08:20 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 294500,
+  "summe_label": "294.500 €",
   "top": [
     {
       "rang": 1,
@@ -22,6 +22,14 @@
     },
     {
       "rang": 3,
+      "titel": "Khattar, Zalcman, Ekerå, Babbush, Gidney: Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies (arXiv:2612.13694, 08.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 11400,
+      "wert_label": "11.400 €",
+      "url": "https://arxiv.org/abs/2612.13694"
+    },
+    {
+      "rang": 4,
       "titel": "Delving Bitcoin #3338: Design für ein Bitcoin-Kryptographie-Upgrade (07.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 11300,
@@ -29,7 +37,7 @@
       "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
     },
     {
-      "rang": 4,
+      "rang": 5,
       "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11000,
@@ -37,7 +45,7 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     },
     {
-      "rang": 5,
+      "rang": 6,
       "titel": "Bitcoin-Core-Entwickler: Post-Quanten-Signaturen oberste Priorität, Vorschläge bis Ende Januar 2027 (03.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 10700,
@@ -45,7 +53,7 @@
       "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
     },
     {
-      "rang": 6,
+      "rang": 7,
       "titel": "RH, Lean-zertifiziert (21.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 9300,
@@ -53,22 +61,14 @@
       "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
     },
     {
-      "rang": 7,
+      "rang": 8,
       "titel": "lean-svm PR #37: zertifizierte Falcon-512- und FN-DSA-512-Verifier für Solana (08.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 9000,
       "wert_label": "9.000 €",
       "url": "https://github.com/aeyakovenko/lean-svm/pull/37"
-    },
-    {
-      "rang": 8,
-      "titel": "GRH für Dirichlet-L-Funktionen, Lean-zertifiziert (24.11.2026)",
-      "kategorie": "fremd",
-      "wert_eur": 8700,
-      "wert_label": "8.700 €",
-      "url": "https://math.mit.edu/~drew/grh/"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-09",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-09"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-10",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-10"
 }

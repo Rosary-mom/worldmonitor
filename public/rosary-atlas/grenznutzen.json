@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-10",
-  "stand": "Do 10.12.2026, 08:20 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 294500,
-  "summe_label": "294.500 €",
+  "datum": "2026-12-11",
+  "stand": "Fr 11.12.2026, 08:03 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 320200,
+  "summe_label": "320.200 €",
   "top": [
     {
       "rang": 1,
@@ -14,6 +14,14 @@
     },
     {
       "rang": 2,
+      "titel": "Google DeepMind & EMBL-EBI: AlphaFold Kinome – Kinase-Signalnetz der Zelle, >150 Mio. Vorhersagen für sechs Arten in der AlphaFold-Datenbank (10.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 12700,
+      "wert_label": "12.700 €",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+      "rang": 3,
       "titel": "RF-409: designtes Protein aktiviert defekte Insulinrezeptoren (Sci. Transl. Med., 27.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11600,
@@ -21,7 +29,7 @@
       "url": "https://medicalxpress.com/news/2026-11-artificial-protein-faulty-insulin-receptors.html"
     },
     {
-      "rang": 3,
+      "rang": 4,
       "titel": "Khattar, Zalcman, Ekerå, Babbush, Gidney: Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies (arXiv:2612.13694, 08.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 11400,
@@ -29,7 +37,7 @@
       "url": "https://arxiv.org/abs/2612.13694"
     },
     {
-      "rang": 4,
+      "rang": 5,
       "titel": "Delving Bitcoin #3338: Design für ein Bitcoin-Kryptographie-Upgrade (07.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 11300,
@@ -37,7 +45,7 @@
       "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
     },
     {
-      "rang": 5,
+      "rang": 6,
       "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11000,
@@ -45,7 +53,7 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     },
     {
-      "rang": 6,
+      "rang": 7,
       "titel": "Bitcoin-Core-Entwickler: Post-Quanten-Signaturen oberste Priorität, Vorschläge bis Ende Januar 2027 (03.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 10700,
@@ -53,22 +61,14 @@
       "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
     },
     {
-      "rang": 7,
+      "rang": 8,
       "titel": "RH, Lean-zertifiziert (21.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 9300,
       "wert_label": "9.300 €",
       "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
-    },
-    {
-      "rang": 8,
-      "titel": "lean-svm PR #37: zertifizierte Falcon-512- und FN-DSA-512-Verifier für Solana (08.12.2026)",
-      "kategorie": "fremd",
-      "wert_eur": 9000,
-      "wert_label": "9.000 €",
-      "url": "https://github.com/aeyakovenko/lean-svm/pull/37"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-10",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-10"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-11",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-11"
 }

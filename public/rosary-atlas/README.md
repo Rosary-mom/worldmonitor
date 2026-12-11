@@ -26,7 +26,6 @@ ROSARY-ATLAS ist ein lokal betriebenes, Obsidian-basiertes Multi-Agent-Orchester
 
 Öffentlich nur Rollen, Codes und Avatare, keine Klarnamen. Ergänzt: AlphaFold (MediTeam, technischer Rahmen), AlphaFold-Kulturen (TechBio), RKW-Wegweiser und RKW-Scouts. Der Evidenzprüfer ist ruhend und nur auf ausdrückliches Go eingebunden.
 
-
 - **organigramm-v2.html** – Organigramm v2 mit Koordination und MediTeam, manuelle und automatische Trigger – online: https://monitor.rosenkranz.eu.com/rosary-atlas/organigramm-v2.html
 - **organigramm-widget.html** – kompaktes, iframe-taugliches Widget (z. B. für rosary.center) – online: https://monitor.rosenkranz.eu.com/rosary-atlas/organigramm-widget.html
 

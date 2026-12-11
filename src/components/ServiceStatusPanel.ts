@@ -2,6 +2,7 @@
 import { Panel } from './Panel';
 import { t } from '@/services/i18n';
 import { getLocalApiPort, isDesktopRuntime } from '@/services/runtime';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import {
   getDesktopReadinessChecks,
   getKeyBackedAvailabilitySummary,
@@ -44,6 +45,10 @@ export class ServiceStatusPanel extends Panel {
 
   constructor() {
     super({ id: 'service-status', title: t('panels.serviceStatus'), showCount: false });
+    if (isHostedStaticSite()) {
+      this.loading = false;
+      return;
+    }
     void this.fetchStatus();
     this.refreshInterval = setInterval(() => this.fetchStatus(), 60000);
   }

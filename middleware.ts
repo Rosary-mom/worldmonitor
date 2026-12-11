@@ -1,6 +1,7 @@
 /**
  * Vercel Edge Middleware — blocks bot/crawler traffic from API routes.
- * Runs on /api/* paths only (configured via matcher below).
+ * Runs on /api/* only. Static documents, Atlas, Grenznutzen, and favicons
+ * do not match, so they are served as files.
  * Social preview bots are allowed on /api/story and /api/og-story.
  */
 
@@ -59,5 +60,5 @@ export default function middleware(request: Request) {
 }
 
 export const config = {
-  matcher: ['/api/:path*', '/favico/:path*'],
+  matcher: ['/api/:path*'],
 };

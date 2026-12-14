@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-11",
-  "stand": "Fr 11.12.2026, 08:03 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
-  "summe_eur": 320200,
-  "summe_label": "320.200 €",
+  "datum": "2026-12-14",
+  "stand": "Mo 14.12.2026, ca. 08:15 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **Tagessumme 404.800 € (Vorschlag, nicht bestätigt; bestätigte Stufe bleibt 368.200 €); nichts veröffentlicht außer dem üblichen Sync**",
+  "summe_eur": 404800,
+  "summe_label": "404.800 €",
   "top": [
     {
       "rang": 1,
@@ -22,6 +22,14 @@
     },
     {
       "rang": 3,
+      "titel": "conduition u. a.: SHRINCS als BIP-Entwurf mit Spezifikation und Referenzcode (bitcoin/bips, PR #2407, 10.12.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 11700,
+      "wert_label": "11.700 €",
+      "url": "https://github.com/bitcoin/bips/pull/2407"
+    },
+    {
+      "rang": 4,
       "titel": "RF-409: designtes Protein aktiviert defekte Insulinrezeptoren (Sci. Transl. Med., 27.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11600,
@@ -29,7 +37,7 @@
       "url": "https://medicalxpress.com/news/2026-11-artificial-protein-faulty-insulin-receptors.html"
     },
     {
-      "rang": 4,
+      "rang": 5,
       "titel": "Khattar, Zalcman, Ekerå, Babbush, Gidney: Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies (arXiv:2612.13694, 08.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 11400,
@@ -37,7 +45,7 @@
       "url": "https://arxiv.org/abs/2612.13694"
     },
     {
-      "rang": 5,
+      "rang": 6,
       "titel": "Delving Bitcoin #3338: Design für ein Bitcoin-Kryptographie-Upgrade (07.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 11300,
@@ -45,7 +53,7 @@
       "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
     },
     {
-      "rang": 6,
+      "rang": 7,
       "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11000,
@@ -53,22 +61,14 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     },
     {
-      "rang": 7,
+      "rang": 8,
       "titel": "Bitcoin-Core-Entwickler: Post-Quanten-Signaturen oberste Priorität, Vorschläge bis Ende Januar 2027 (03.12.2026)",
       "kategorie": "fremd",
       "wert_eur": 10700,
       "wert_label": "10.700 €",
       "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
-    },
-    {
-      "rang": 8,
-      "titel": "RH, Lean-zertifiziert (21.11.2026)",
-      "kategorie": "fremd",
-      "wert_eur": 9300,
-      "wert_label": "9.300 €",
-      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-11",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-11"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-14",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-14"
 }

@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-14",
-  "stand": "Mo 14.12.2026, ca. 08:15 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **Tagessumme 404.800 € (Vorschlag, nicht bestätigt; bestätigte Stufe bleibt 368.200 €); nichts veröffentlicht außer dem üblichen Sync**",
-  "summe_eur": 404800,
-  "summe_label": "404.800 €",
+  "datum": "2026-12-15",
+  "stand": "Di 15.12.2026, ca. 08:20 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **Tagessumme 429.100 € (Vorschlag, nicht bestätigt; bestätigte Stufe bleibt 406.100 €, Uwe 14.12., 09:32); nichts veröffentlicht außer dem üblichen Sync**",
+  "summe_eur": 429100,
+  "summe_label": "429.100 €",
   "top": [
     {
       "rang": 1,
@@ -54,21 +54,21 @@
     },
     {
       "rang": 7,
+      "titel": "Gemeinsames Paket: Hügelbeet-Planer mit AlphaFold-Bezug + H1-DHA mit Proxy (Bodentemperatur, O₂-Aufnahme; Dehydrogenase nur als Eichstichprobe)",
+      "kategorie": "eigen",
+      "wert_eur": 11000,
+      "wert_label": "11.000 €",
+      "url": null
+    },
+    {
+      "rang": 8,
       "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
       "kategorie": "fremd",
       "wert_eur": 11000,
       "wert_label": "11.000 €",
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
-    },
-    {
-      "rang": 8,
-      "titel": "Bitcoin-Core-Entwickler: Post-Quanten-Signaturen oberste Priorität, Vorschläge bis Ende Januar 2027 (03.12.2026)",
-      "kategorie": "fremd",
-      "wert_eur": 10700,
-      "wert_label": "10.700 €",
-      "url": "https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-14",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-14"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-15",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-15"
 }

@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-16",
-  "stand": "Mi 16.12.2026, ca. 08:20 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **Tagessumme 451.100 € (Vorschlag, nicht bestätigt; bestätigte Stufe bleibt 406.100 €, Uwe 14.12., 09:32); nichts veröffentlicht außer dem üblichen Sync**",
-  "summe_eur": 451100,
-  "summe_label": "451.100 €",
+  "datum": "2026-12-17",
+  "stand": "Do 17.12.2026, ca. 08:30 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **Tagessumme 477.400 € (Vorschlag, nicht bestätigt; bestätigte Stufe 461.100 €, Uwe 17.12., 07:41 im Regie-Chat); nichts veröffentlicht außer dem üblichen Sync**",
+  "summe_eur": 477400,
+  "summe_label": "477.400 €",
   "top": [
     {
       "rang": 1,
@@ -69,6 +69,6 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-16",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-16"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-17",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-17"
 }

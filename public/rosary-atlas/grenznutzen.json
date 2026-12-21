@@ -1,8 +1,8 @@
 {
-  "datum": "2026-12-18",
-  "stand": "Fr 18.12.2026, ca. 08:08 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **77 Einträge, 537.700 € (Vorschlag, 537,7 Scorepunkte; +30.600 € gegenüber der bestätigten Stufe 507.100 € vom 17.12.2026)**",
-  "summe_eur": 537700,
-  "summe_label": "537.700 €",
+  "datum": "2026-12-21",
+  "stand": "Mo 21.12.2026, ca. 08:15 Uhr (Europe/Berlin) · für Uwe Rosenkranz · **Vorschlag – wartet auf Uwes Ja: 86 Einträge, 611.000 € (611,0 Scorepunkte; +46.600 € gegenüber der bestätigten Stufe 564.400 € vom 19.12.2026)**",
+  "summe_eur": 611000,
+  "summe_label": "611.000 €",
   "top": [
     {
       "rang": 1,
@@ -69,6 +69,6 @@
       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
     }
   ],
-  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-18",
-  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-18"
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-21",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-21"
 }

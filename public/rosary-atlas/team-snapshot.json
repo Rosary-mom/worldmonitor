@@ -137,12 +137,12 @@
     {
       "id": "SC-06",
       "label": "SC-06",
-      "role": "Routinen-Wachhund",
+      "role": "Leitung Sicherheit & Wachhund (Rosary2, seit 21.12.2026 direkt unter Uwe): Verifier, Sicherheitschecks, Routinen-Wachhund",
       "kind": "scout",
       "status": "wach",
       "avatar": "./avatars/avatar-sc06.svg",
       "vaultId": "Scouts/SC-06.md",
-      "cluster": "watch"
+      "cluster": "leitung"
     },
     {
       "id": "M4",

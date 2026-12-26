@@ -8,6 +8,7 @@ import { createCircuitBreaker } from '@/utils';
 import type { AisDisruptionEvent, AisDensityZone, AisDisruptionType } from '@/types';
 import { dataFreshness } from '../data-freshness';
 import { isFeatureAvailable } from '../runtime-config';
+import { isHostedStaticSite } from '../hosted-static';
 
 // ---- Proto fallback (desktop safety when relay URL is unavailable) ----
 
@@ -337,7 +338,7 @@ async function pollSnapshot(force = false): Promise<void> {
 }
 
 function startPolling(): void {
-  if (isPolling || !isAisConfigured()) return;
+  if (isHostedStaticSite() || isPolling || !isAisConfigured()) return;
   isPolling = true;
   void pollSnapshot(true);
   pollInterval = setInterval(() => {
@@ -353,7 +354,7 @@ function pausePolling(): void {
 }
 
 function resumePolling(): void {
-  if (!isPolling || pollInterval) return;
+  if (isHostedStaticSite() || !isPolling || pollInterval) return;
   // Avoid overlapping relay requests if a poll is already in flight.
   if (!inFlight) {
     void pollSnapshot(false);
@@ -413,7 +414,7 @@ export function getAisStatus(): { connected: boolean; vessels: number; messages:
 }
 
 export async function fetchAisSignals(): Promise<{ disruptions: AisDisruptionEvent[]; density: AisDensityZone[] }> {
-  if (!aisConfigured) {
+  if (isHostedStaticSite() || !aisConfigured) {
     return { disruptions: [], density: [] };
   }
 

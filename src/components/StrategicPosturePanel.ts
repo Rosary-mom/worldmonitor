@@ -4,6 +4,7 @@ import { fetchCachedTheaterPosture, type CachedTheaterPosture } from '@/services
 import { fetchMilitaryVessels } from '@/services/military-vessels';
 import { recalcPostureWithVessels, type TheaterPostureSummary } from '@/services/military-surge';
 import { t } from '../services/i18n';
+import { isHostedStaticSite } from '@/services/hosted-static';
 
 export class StrategicPosturePanel extends Panel {
   private postures: TheaterPostureSummary[] = [];
@@ -27,6 +28,7 @@ export class StrategicPosturePanel extends Panel {
   }
 
   private init(): void {
+    if (isHostedStaticSite()) return;
     this.showLoading();
     this.fetchAndRender();
     this.startAutoRefresh();

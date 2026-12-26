@@ -1,6 +1,7 @@
 import { Panel } from './Panel';
 import { fetchLiveVideoId } from '@/services/live-news';
 import { isDesktopRuntime, getRemoteApiBaseUrl, getApiBaseUrl } from '@/services/runtime';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import { t } from '../services/i18n';
 import { loadFromStorage, saveToStorage } from '@/utils';
 import { STORAGE_KEYS, SITE_VARIANT } from '@/config';
@@ -687,7 +688,7 @@ export class LiveNewsPanel extends Panel {
   }
 
   private async resolveChannelVideo(channel: LiveChannel, forceFallback = false): Promise<void> {
-    const useFallbackVideo = channel.useFallbackOnly || forceFallback;
+    const useFallbackVideo = channel.useFallbackOnly || forceFallback || isHostedStaticSite();
     const liveVideoId = useFallbackVideo ? null : await fetchLiveVideoId(channel.handle);
     channel.videoId = liveVideoId || channel.fallbackVideoId;
     channel.isLive = !!liveVideoId;

@@ -1,4 +1,5 @@
 import type { AppContext, AppModule } from '@/app/app-context';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import type { PanelConfig } from '@/types';
 import type { MapView } from '@/components';
 import type { ClusteredEvent } from '@/types';
@@ -510,6 +511,7 @@ export class EventHandlerManager implements AppModule {
   }
 
   setupSnapshotSaving(): void {
+    if (isHostedStaticSite()) return;
     const saveCurrentSnapshot = async () => {
       if (this.ctx.isPlaybackMode || this.ctx.isDestroyed) return;
 

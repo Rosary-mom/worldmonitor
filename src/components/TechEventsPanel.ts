@@ -3,6 +3,7 @@ import { t } from '@/services/i18n';
 import { sanitizeUrl } from '@/utils/sanitize';
 import { h, replaceChildren } from '@/utils/dom-utils';
 import { ResearchServiceClient } from '@/generated/client/worldmonitor/research/v1/service_client';
+import { isHostedStaticSite } from '@/services/hosted-static';
 import type { TechEvent } from '@/generated/client/worldmonitor/research/v1/service_client';
 
 type ViewMode = 'upcoming' | 'conferences' | 'earnings' | 'all';
@@ -18,6 +19,10 @@ export class TechEventsPanel extends Panel {
   constructor(id: string) {
     super({ id, title: t('panels.events'), showCount: true });
     this.element.classList.add('panel-tall');
+    if (isHostedStaticSite()) {
+      this.loading = false;
+      return;
+    }
     void this.fetchEvents();
   }
 

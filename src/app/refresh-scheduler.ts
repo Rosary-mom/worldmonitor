@@ -1,4 +1,5 @@
 import type { AppContext, AppModule } from '@/app/app-context';
+import { isHostedStaticSite } from '@/services/hosted-static';
 
 export interface RefreshRegistration {
   name: string;
@@ -41,6 +42,7 @@ export class RefreshScheduler implements AppModule {
     intervalMs: number,
     condition?: () => boolean
   ): void {
+    if (isHostedStaticSite()) return;
     const HIDDEN_REFRESH_MULTIPLIER = 4;
     const JITTER_FRACTION = 0.1;
     const MIN_REFRESH_MS = 1000;

@@ -2,6 +2,7 @@ import { Panel } from './Panel';
 import { escapeHtml } from '@/utils/sanitize';
 import { t } from '@/services/i18n';
 import { EconomicServiceClient } from '@/generated/client/worldmonitor/economic/v1/service_client';
+import { startVisiblePoll } from '@/services/visible-poll';
 import type { GetMacroSignalsResponse } from '@/generated/client/worldmonitor/economic/v1/service_client';
 
 interface MacroSignalData {
@@ -123,18 +124,18 @@ export class MacroSignalsPanel extends Panel {
   private loading = true;
   private error: string | null = null;
 
-  private refreshInterval: ReturnType<typeof setInterval> | null = null;
+  private stopRefresh: (() => void) | null = null;
 
   constructor() {
     super({ id: 'macro-signals', title: t('panels.macroSignals'), showCount: false });
     void this.fetchData();
-    this.refreshInterval = setInterval(() => this.fetchData(), 3 * 60000);
+    this.stopRefresh = startVisiblePoll(() => void this.fetchData());
   }
 
   public destroy(): void {
-    if (this.refreshInterval) {
-      clearInterval(this.refreshInterval);
-      this.refreshInterval = null;
+    if (this.stopRefresh) {
+      this.stopRefresh();
+      this.stopRefresh = null;
     }
   }
 

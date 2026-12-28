@@ -44,11 +44,11 @@ async function fetchFredSeries(req: GetFredSeriesRequest): Promise<FredSeries | 
     const [obsResponse, metaResponse] = await Promise.all([
       fetch(`${FRED_API_BASE}/series/observations?${obsParams}`, {
         headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(8000),
       }),
       fetch(`${FRED_API_BASE}/series?${metaParams}`, {
         headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(8000),
       }),
     ]);
 

@@ -2,10 +2,18 @@
 // Fetches Telegram Early Signals from the Railway relay (stateful MTProto lives there).
 
 import { getCorsHeaders, isDisallowedOrigin } from './_cors.js';
+import {
+  CACHE_ERROR,
+  CACHE_MISSING,
+  CACHE_OK,
+  UPSTREAM_TIMEOUT_MS,
+  jsonResponse,
+  withCache,
+} from './_cache.js';
 
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
-async function fetchWithTimeout(url, options, timeoutMs = 25000) {
+async function fetchWithTimeout(url, options, timeoutMs = UPSTREAM_TIMEOUT_MS) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -23,15 +31,17 @@ export default async function handler(req) {
   }
 
   if (isDisallowedOrigin(req)) {
-    return new Response(JSON.stringify({ error: 'Origin not allowed' }), { status: 403, headers: cors });
+    return jsonResponse({ error: 'Origin not allowed' }, 403, cors, CACHE_ERROR);
   }
 
   let relay = process.env.WS_RELAY_URL;
   if (!relay) {
-    return new Response(JSON.stringify({ error: 'WS_RELAY_URL not configured' }), {
-      status: 503,
-      headers: { 'Content-Type': 'application/json', ...cors },
-    });
+    return jsonResponse({
+      items: [],
+      messages: [],
+      configured: false,
+      error: 'WS_RELAY_URL not configured',
+    }, 200, cors, CACHE_MISSING);
   }
 
   // Guard: WS_RELAY_URL should be HTTP(S) for server-side fetches.
@@ -52,26 +62,21 @@ export default async function handler(req) {
   try {
     const res = await fetchWithTimeout(relayUrl.toString(), {
       headers: { 'Accept': 'application/json' },
-    }, 25000);
+    }, UPSTREAM_TIMEOUT_MS);
 
     const text = await res.text();
     return new Response(text, {
       status: res.status,
-      headers: {
+      headers: withCache({
         'Content-Type': res.headers.get('content-type') || 'application/json',
-        // Short cache. Telegram is near-real-time.
-        'Cache-Control': 'public, max-age=10',
         ...cors,
-      },
+      }, res.ok ? CACHE_OK : CACHE_ERROR),
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     const isAbort = err && (err.name === 'AbortError' || /aborted/i.test(msg));
-    return new Response(JSON.stringify({
+    return jsonResponse({
       error: isAbort ? 'Telegram relay request timed out' : 'Telegram relay fetch failed',
-    }), {
-      status: isAbort ? 504 : 502,
-      headers: { 'Content-Type': 'application/json', ...cors },
-    });
+    }, isAbort ? 504 : 502, cors, CACHE_ERROR);
   }
 }

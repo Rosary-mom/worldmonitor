@@ -1,10 +1,17 @@
 // Non-sebuf: returns XML/HTML, stays as standalone Vercel function
 import { getCorsHeaders, isDisallowedOrigin } from './_cors.js';
+import {
+  CACHE_ERROR,
+  CACHE_LONG,
+  UPSTREAM_TIMEOUT_MS,
+  jsonResponse,
+  withCache,
+} from './_cache.js';
 
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 // Fetch with timeout
-async function fetchWithTimeout(url, options, timeoutMs = 15000) {
+async function fetchWithTimeout(url, options, timeoutMs = UPSTREAM_TIMEOUT_MS) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -309,10 +316,7 @@ export default async function handler(req) {
   const feedUrl = requestUrl.searchParams.get('url');
 
   if (!feedUrl) {
-    return new Response(JSON.stringify({ error: 'Missing url parameter' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return jsonResponse({ error: 'Missing url parameter' }, 400, corsHeaders, CACHE_ERROR);
   }
 
   try {
@@ -323,15 +327,11 @@ export default async function handler(req) {
     const bare = hostname.replace(/^www\./, '');
     const withWww = hostname.startsWith('www.') ? hostname : `www.${hostname}`;
     if (!ALLOWED_DOMAINS.includes(hostname) && !ALLOWED_DOMAINS.includes(bare) && !ALLOWED_DOMAINS.includes(withWww)) {
-      return new Response(JSON.stringify({ error: 'Domain not allowed' }), {
-        status: 403,
-        headers: { 'Content-Type': 'application/json', ...corsHeaders },
-      });
+      return jsonResponse({ error: 'Domain not allowed' }, 403, corsHeaders, CACHE_ERROR);
     }
 
-    // Google News is slow - use longer timeout
-    const isGoogleNews = feedUrl.includes('news.google.com');
-    const timeout = isGoogleNews ? 20000 : 12000;
+    // Stay inside the 10s function budget, including Google News.
+    const timeout = UPSTREAM_TIMEOUT_MS;
 
     const fetchDirect = async () => {
       const response = await fetchWithTimeout(feedUrl, {
@@ -383,22 +383,18 @@ export default async function handler(req) {
     const data = await response.text();
     return new Response(data, {
       status: response.status,
-      headers: {
+      headers: withCache({
         'Content-Type': response.headers.get('content-type') || 'application/xml',
-        'Cache-Control': response.headers.get('cache-control') || 'public, max-age=600, s-maxage=600, stale-while-revalidate=300',
         ...corsHeaders,
-      },
+      }, response.ok ? CACHE_LONG : CACHE_ERROR),
     });
   } catch (error) {
     const isTimeout = error.name === 'AbortError';
     console.error('RSS proxy error:', feedUrl, error.message);
-    return new Response(JSON.stringify({
+    return jsonResponse({
       error: isTimeout ? 'Feed timeout' : 'Failed to fetch feed',
       details: error.message,
       url: feedUrl
-    }), {
-      status: isTimeout ? 504 : 502,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    }, isTimeout ? 504 : 502, corsHeaders, CACHE_ERROR);
   }
 }

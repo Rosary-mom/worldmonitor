@@ -45,7 +45,7 @@ async function fetchFredSeries(cfg: FredSeriesConfig): Promise<ShippingIndex | n
 
     const response = await fetch(`${FRED_API_BASE}/series/observations?${params}`, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) return null;

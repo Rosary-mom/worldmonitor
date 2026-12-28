@@ -8,6 +8,7 @@ import { createCircuitBreaker } from '@/utils';
 import type { AisDisruptionEvent, AisDensityZone, AisDisruptionType } from '@/types';
 import { dataFreshness } from '../data-freshness';
 import { isFeatureAvailable } from '../runtime-config';
+import { HOSTED_POLL_MS } from '../visible-poll';
 
 // ---- Proto fallback (desktop safety when relay URL is unavailable) ----
 
@@ -116,6 +117,10 @@ let inFlight = false;
 let isPolling = false;
 let lastPollAt = 0;
 let lastSequence = 0;
+let consecutiveRelayFailures = 0;
+let relayBackoffUntil = 0;
+const RELAY_FAILURE_STOP_THRESHOLD = 3;
+const RELAY_BACKOFF_MS = 30 * 60 * 1000;
 
 let latestDisruptions: AisDisruptionEvent[] = [];
 let latestDensity: AisDensityZone[] = [];
@@ -127,8 +132,8 @@ let latestStatus: SnapshotStatus = {
 
 // ---- Constants ----
 
-const SNAPSHOT_POLL_INTERVAL_MS = 30 * 1000;
-const SNAPSHOT_STALE_MS = 45 * 1000;
+const SNAPSHOT_POLL_INTERVAL_MS = HOSTED_POLL_MS;
+const SNAPSHOT_STALE_MS = 6 * 60 * 1000;
 const CALLBACK_RETENTION_MS = 2 * 60 * 60 * 1000; // 2 hours
 const MAX_CALLBACK_TRACKED_VESSELS = 20000;
 
@@ -181,7 +186,13 @@ async function fetchRawRelaySnapshot(includeCandidates: boolean): Promise<unknow
 
   try {
     const proxied = await fetch(`${SNAPSHOT_PROXY_URL}${query}`, { headers: { Accept: 'application/json' } });
-    if (proxied.ok) return proxied.json();
+    if (proxied.ok) {
+      consecutiveRelayFailures = 0;
+      return proxied.json();
+    }
+    if (proxied.status === 503 || proxied.status === 502 || proxied.status === 504) {
+      consecutiveRelayFailures += 1;
+    }
   } catch { /* Proxy unavailable -- fall through */ }
 
   // Local development fallback only.
@@ -299,6 +310,7 @@ async function pollSnapshot(force = false): Promise<void> {
   // Skip polling when tab is hidden to avoid wasting relay bandwidth.
   // The interval keeps running so polling resumes instantly on focus.
   if (!force && isClientRuntime && document.hidden) return;
+  if (!force && Date.now() < relayBackoffUntil) return;
   if (inFlight && !force) return;
 
   inFlight = true;
@@ -307,6 +319,8 @@ async function pollSnapshot(force = false): Promise<void> {
     const payload = await fetchSnapshotPayload(includeCandidates);
     const snapshot = parseSnapshot(payload);
     if (!snapshot) throw new Error('Invalid snapshot payload');
+    consecutiveRelayFailures = 0;
+    relayBackoffUntil = 0;
 
     latestDisruptions = snapshot.disruptions;
     latestDensity = snapshot.density;
@@ -331,6 +345,10 @@ async function pollSnapshot(force = false): Promise<void> {
     }
   } catch {
     latestStatus.connected = false;
+    consecutiveRelayFailures += 1;
+    if (consecutiveRelayFailures >= RELAY_FAILURE_STOP_THRESHOLD) {
+      relayBackoffUntil = Date.now() + RELAY_BACKOFF_MS;
+    }
   } finally {
     inFlight = false;
   }

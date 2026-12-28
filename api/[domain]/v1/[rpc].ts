@@ -5,13 +5,15 @@
  * CORS headers are applied to every response (200, 204, 403, 404).
  */
 
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 import { createRouter } from '../../../server/router';
 import { getCorsHeaders, isDisallowedOrigin } from '../../../server/cors';
 // @ts-expect-error — JS module, no declaration file
 import { validateApiKey } from '../../_api-key.js';
 import { mapErrorToResponse } from '../../../server/error-mapper';
+// @ts-expect-error — JS module, no declaration file
+import { CACHE_NONE, CACHE_OK, withCache } from '../../_cache.js';
 import { createSeismologyServiceRoutes } from '../../../src/generated/server/worldmonitor/seismology/v1/service_server';
 import { seismologyHandler } from '../../../server/worldmonitor/seismology/v1/handler';
 import { createWildfireServiceRoutes } from '../../../src/generated/server/worldmonitor/wildfire/v1/service_server';
@@ -85,6 +87,29 @@ const allRoutes = [
 
 const router = createRouter(allRoutes);
 
+const UNCACHEABLE_RPC_PATHS = new Set([
+  '/api/news/v1/summarize-article',
+  '/api/intelligence/v1/classify-event',
+  '/api/intelligence/v1/get-country-intel-brief',
+  '/api/infrastructure/v1/record-baseline-snapshot',
+]);
+
+function applyRpcCacheHeaders(request: Request, response: Response): Headers {
+  const mergedHeaders = new Headers(response.headers);
+  const pathname = new URL(request.url).pathname.replace(/\/$/, '') || '/';
+  const existing = mergedHeaders.get('Cache-Control') || '';
+  const cacheControl = UNCACHEABLE_RPC_PATHS.has(pathname) || response.status !== 200
+    ? CACHE_NONE
+    : CACHE_OK;
+
+  if (!/s-maxage=\d+/i.test(existing) && !/no-store/i.test(existing)) {
+    const cached = withCache({}, cacheControl);
+    mergedHeaders.set('Cache-Control', cached['Cache-Control']);
+    mergedHeaders.set('CDN-Cache-Control', cached['CDN-Cache-Control']);
+  }
+  return mergedHeaders;
+}
+
 export default async function handler(request: Request): Promise<Response> {
   // Origin check first — skip CORS headers for disallowed origins (M-2 fix)
   if (isDisallowedOrigin(request)) {
@@ -136,8 +161,8 @@ export default async function handler(request: Request): Promise<Response> {
     });
   }
 
-  // Merge CORS headers into response
-  const mergedHeaders = new Headers(response.headers);
+  // Merge CORS + CDN cache headers into response
+  const mergedHeaders = applyRpcCacheHeaders(request, response);
   for (const [key, value] of Object.entries(corsHeaders)) {
     mergedHeaders.set(key, value);
   }

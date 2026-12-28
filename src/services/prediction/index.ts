@@ -135,7 +135,7 @@ async function polyFetch(endpoint: 'events' | 'markets', params: Record<string, 
     const resp = await fetch(`${POLYMARKET_PROXY_URL}?${proxyQs}`);
     if (resp.ok) {
       const data = await resp.clone().json();
-      if (Array.isArray(data) && data.length > 0) return resp;
+      if (Array.isArray(data)) return resp;
     }
   } catch { /* Proxy unavailable */ }
 

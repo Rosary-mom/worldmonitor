@@ -4,6 +4,8 @@
  * Returns an SVG image (1200x630) — rich intelligence card for social previews.
  */
 
+export const config = { maxDuration: 10 };
+
 const COUNTRY_NAMES = {
   UA: 'Ukraine', RU: 'Russia', CN: 'China', US: 'United States',
   IR: 'Iran', IL: 'Israel', TW: 'Taiwan', KP: 'North Korea',

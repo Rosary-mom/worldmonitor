@@ -100,7 +100,7 @@ async function fetchMilitaryFlightsFromWingbits(): Promise<RawFlight[] | null> {
       method: 'POST',
       headers: { 'x-api-key': apiKey, Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': CHROME_UA },
       body: JSON.stringify(areas),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(8_000),
     });
     if (!resp.ok) return null;
 

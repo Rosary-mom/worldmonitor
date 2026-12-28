@@ -56,7 +56,7 @@ async function fetchHapiSummary(countryCode: string): Promise<HumanitarianCountr
 
     const response = await fetch(url, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) return undefined;

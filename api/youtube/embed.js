@@ -1,4 +1,4 @@
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 function parseFlag(value, fallback = '1') {
   if (value === '0' || value === '1') return value;

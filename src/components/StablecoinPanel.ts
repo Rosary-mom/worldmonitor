@@ -3,6 +3,7 @@ import { t } from '@/services/i18n';
 import { escapeHtml } from '@/utils/sanitize';
 import { MarketServiceClient } from '@/generated/client/worldmonitor/market/v1/service_client';
 import type { ListStablecoinMarketsResponse } from '@/generated/client/worldmonitor/market/v1/service_client';
+import { startVisiblePoll } from '@/services/visible-poll';
 
 type StablecoinResult = ListStablecoinMarketsResponse;
 
@@ -29,18 +30,18 @@ export class StablecoinPanel extends Panel {
   private data: StablecoinResult | null = null;
   private loading = true;
   private error: string | null = null;
-  private refreshInterval: ReturnType<typeof setInterval> | null = null;
+  private stopRefresh: (() => void) | null = null;
 
   constructor() {
     super({ id: 'stablecoins', title: t('panels.stablecoins'), showCount: false });
     void this.fetchData();
-    this.refreshInterval = setInterval(() => this.fetchData(), 3 * 60000);
+    this.stopRefresh = startVisiblePoll(() => void this.fetchData());
   }
 
   public destroy(): void {
-    if (this.refreshInterval) {
-      clearInterval(this.refreshInterval);
-      this.refreshInterval = null;
+    if (this.stopRefresh) {
+      this.stopRefresh();
+      this.stopRefresh = null;
     }
   }
 

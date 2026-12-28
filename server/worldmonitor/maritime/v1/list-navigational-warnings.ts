@@ -38,7 +38,7 @@ async function fetchNgaWarnings(area?: string): Promise<NavigationalWarning[]> {
   try {
     const response = await fetch(NGA_WARNINGS_URL, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) return [];

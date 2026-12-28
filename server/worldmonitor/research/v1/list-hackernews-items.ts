@@ -33,7 +33,7 @@ async function fetchHackernewsItems(req: ListHackernewsItemsRequest): Promise<Ha
   const idsUrl = `https://hacker-news.firebaseio.com/v0/${feedType}stories.json`;
   const idsResponse = await fetch(idsUrl, {
     headers: { 'User-Agent': CHROME_UA },
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!idsResponse.ok) return [];

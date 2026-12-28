@@ -35,7 +35,7 @@ export async function listAirportDelays(
       // 1. Fetch and parse FAA XML
       const faaResponse = await fetch(FAA_URL, {
         headers: { Accept: 'application/xml', 'User-Agent': CHROME_UA },
-        signal: AbortSignal.timeout(15_000),
+        signal: AbortSignal.timeout(8_000),
       });
 
       let faaDelays = new Map<string, { airport: string; reason: string; avgDelay: number; type: string }>();

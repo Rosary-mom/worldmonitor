@@ -60,7 +60,7 @@ async function fetchEiaSeries(
 
     const response = await fetch(`https://api.eia.gov${config.apiPath}?${params}`, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) return null;

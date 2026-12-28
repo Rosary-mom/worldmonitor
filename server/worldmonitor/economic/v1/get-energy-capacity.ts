@@ -64,7 +64,7 @@ async function fetchCapacityForSource(
   const url = `https://api.eia.gov/v2/electricity/state-electricity-profiles/capability/data/?${params}`;
   const response = await fetch(url, {
     headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!response.ok) return new Map();

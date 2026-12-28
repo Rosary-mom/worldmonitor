@@ -11,6 +11,7 @@ import {
   fetchServiceStatuses,
   type ServiceStatusResult as ServiceStatus,
 } from '@/services/infrastructure';
+import { startVisiblePoll } from '@/services/visible-poll';
 import { h, replaceChildren, type DomChild } from '@/utils/dom-utils';
 
 interface LocalBackendStatus {
@@ -39,19 +40,19 @@ export class ServiceStatusPanel extends Panel {
   private loading = true;
   private error: string | null = null;
   private filter: CategoryFilter = 'all';
-  private refreshInterval: ReturnType<typeof setInterval> | null = null;
+  private stopRefresh: (() => void) | null = null;
   private localBackend: LocalBackendStatus | null = null;
 
   constructor() {
     super({ id: 'service-status', title: t('panels.serviceStatus'), showCount: false });
     void this.fetchStatus();
-    this.refreshInterval = setInterval(() => this.fetchStatus(), 60000);
+    this.stopRefresh = startVisiblePoll(() => void this.fetchStatus());
   }
 
   public destroy(): void {
-    if (this.refreshInterval) {
-      clearInterval(this.refreshInterval);
-      this.refreshInterval = null;
+    if (this.stopRefresh) {
+      this.stopRefresh();
+      this.stopRefresh = null;
     }
     super.destroy();
   }

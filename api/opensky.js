@@ -1,6 +1,14 @@
 import { getCorsHeaders, isDisallowedOrigin } from './_cors.js';
+import {
+  CACHE_ERROR,
+  CACHE_MISSING,
+  CACHE_OK,
+  UPSTREAM_TIMEOUT_MS,
+  jsonResponse,
+  withCache,
+} from './_cache.js';
 
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 function getRelayBaseUrl() {
   const relayUrl = process.env.WS_RELAY_URL;
@@ -19,7 +27,7 @@ function getRelayHeaders(baseHeaders = {}) {
   return headers;
 }
 
-async function fetchWithTimeout(url, options, timeoutMs = 15000) {
+async function fetchWithTimeout(url, options, timeoutMs = UPSTREAM_TIMEOUT_MS) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -33,28 +41,24 @@ export default async function handler(req) {
   const corsHeaders = getCorsHeaders(req, 'GET, OPTIONS');
 
   if (isDisallowedOrigin(req)) {
-    return new Response(JSON.stringify({ error: 'Origin not allowed' }), {
-      status: 403,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return jsonResponse({ error: 'Origin not allowed' }, 403, corsHeaders, CACHE_ERROR);
   }
 
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
   if (req.method !== 'GET') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders, CACHE_ERROR);
   }
 
   const relayBaseUrl = getRelayBaseUrl();
   if (!relayBaseUrl) {
-    return new Response(JSON.stringify({ error: 'WS_RELAY_URL is not configured' }), {
-      status: 503,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return jsonResponse({
+      time: Math.floor(Date.now() / 1000),
+      states: [],
+      configured: false,
+      error: 'WS_RELAY_URL is not configured',
+    }, 200, corsHeaders, CACHE_MISSING);
   }
 
   try {
@@ -65,11 +69,10 @@ export default async function handler(req) {
     });
 
     const body = await response.text();
-    const headers = {
+    const headers = withCache({
       'Content-Type': response.headers.get('content-type') || 'application/json',
-      'Cache-Control': response.headers.get('cache-control') || 'no-cache',
       ...corsHeaders,
-    };
+    }, response.ok ? CACHE_OK : CACHE_ERROR);
     const xCache = response.headers.get('x-cache');
     if (xCache) headers['X-Cache'] = xCache;
 
@@ -79,12 +82,9 @@ export default async function handler(req) {
     });
   } catch (error) {
     const isTimeout = error?.name === 'AbortError';
-    return new Response(JSON.stringify({
+    return jsonResponse({
       error: isTimeout ? 'Relay timeout' : 'Relay request failed',
       details: error?.message || String(error),
-    }), {
-      status: isTimeout ? 504 : 502,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    }, isTimeout ? 504 : 502, corsHeaders, CACHE_ERROR);
   }
 }

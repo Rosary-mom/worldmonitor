@@ -1,6 +1,23 @@
 import { getCorsHeaders, isDisallowedOrigin } from './_cors.js';
+import {
+  CACHE_ERROR,
+  CACHE_MISSING,
+  CACHE_OK,
+  UPSTREAM_TIMEOUT_MS,
+  jsonResponse,
+  withCache,
+} from './_cache.js';
 
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
+
+const EMPTY_SNAPSHOT = {
+  sequence: 0,
+  status: { connected: false, vessels: 0, messages: 0 },
+  disruptions: [],
+  density: [],
+  candidateReports: [],
+  configured: false,
+};
 
 function getRelayBaseUrl() {
   const relayUrl = process.env.WS_RELAY_URL;
@@ -19,7 +36,7 @@ function getRelayHeaders(baseHeaders = {}) {
   return headers;
 }
 
-async function fetchWithTimeout(url, options, timeoutMs = 15000) {
+async function fetchWithTimeout(url, options, timeoutMs = UPSTREAM_TIMEOUT_MS) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -33,28 +50,25 @@ export default async function handler(req) {
   const corsHeaders = getCorsHeaders(req, 'GET, OPTIONS');
 
   if (isDisallowedOrigin(req)) {
-    return new Response(JSON.stringify({ error: 'Origin not allowed' }), {
-      status: 403,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return jsonResponse({ error: 'Origin not allowed' }, 403, corsHeaders, CACHE_ERROR);
   }
 
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
   if (req.method !== 'GET') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders, CACHE_ERROR);
   }
 
   const relayBaseUrl = getRelayBaseUrl();
   if (!relayBaseUrl) {
-    return new Response(JSON.stringify({ error: 'WS_RELAY_URL is not configured' }), {
-      status: 503,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    // 200 + empty snapshot is CDN-cacheable; 503 is not cached by Vercel.
+    return jsonResponse(
+      { ...EMPTY_SNAPSHOT, error: 'WS_RELAY_URL is not configured' },
+      200,
+      corsHeaders,
+      CACHE_MISSING,
+    );
   }
 
   try {
@@ -62,14 +76,13 @@ export default async function handler(req) {
     const relayUrl = `${relayBaseUrl}/ais/snapshot${requestUrl.search || ''}`;
     const response = await fetchWithTimeout(relayUrl, {
       headers: getRelayHeaders({ Accept: 'application/json' }),
-    }, 12000);
+    }, UPSTREAM_TIMEOUT_MS);
 
     const body = await response.text();
-    const headers = {
+    const headers = withCache({
       'Content-Type': response.headers.get('content-type') || 'application/json',
-      'Cache-Control': response.headers.get('cache-control') || 'no-cache',
       ...corsHeaders,
-    };
+    }, response.ok ? CACHE_OK : CACHE_ERROR);
 
     return new Response(body, {
       status: response.status,
@@ -77,12 +90,9 @@ export default async function handler(req) {
     });
   } catch (error) {
     const isTimeout = error?.name === 'AbortError';
-    return new Response(JSON.stringify({
+    return jsonResponse({
       error: isTimeout ? 'Relay timeout' : 'Relay request failed',
       details: error?.message || String(error),
-    }), {
-      status: isTimeout ? 504 : 502,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    }, isTimeout ? 504 : 502, corsHeaders, CACHE_ERROR);
   }
 }

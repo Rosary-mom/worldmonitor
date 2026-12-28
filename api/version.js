@@ -1,5 +1,5 @@
 // Non-sebuf: returns XML/HTML, stays as standalone Vercel function
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 const RELEASES_URL = 'https://api.github.com/repos/koala73/worldmonitor/releases/latest';
 
@@ -10,6 +10,7 @@ export default async function handler() {
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'WorldMonitor-Version-Check',
       },
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!res.ok) {
@@ -32,7 +33,8 @@ export default async function handler() {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=60',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+        'CDN-Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
         'Access-Control-Allow-Origin': '*',
       },
     });

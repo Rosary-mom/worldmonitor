@@ -39,7 +39,10 @@ export class StrategicPosturePanel extends Panel {
   }
 
   private startAutoRefresh(): void {
-    this.refreshInterval = setInterval(() => this.fetchAndRender(), 5 * 60 * 1000);
+    this.refreshInterval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      this.fetchAndRender();
+    }, 5 * 60 * 1000);
   }
 
   private async reaugmentVessels(): Promise<void> {

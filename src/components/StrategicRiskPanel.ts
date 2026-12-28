@@ -63,7 +63,10 @@ export class StrategicRiskPanel extends Panel {
   }
 
   private startAutoRefresh(): void {
-    this.refreshInterval = setInterval(() => this.refresh(), 5 * 60 * 1000);
+    this.refreshInterval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      void this.refresh();
+    }, 5 * 60 * 1000);
   }
 
   public async refresh(): Promise<void> {

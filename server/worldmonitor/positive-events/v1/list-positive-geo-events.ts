@@ -31,7 +31,7 @@ async function fetchGdeltGeoPositive(query: string): Promise<PositiveGeoEvent[]>
 
   const response = await fetch(`${GDELT_GEO_URL}?${params}`, {
     headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!response.ok) return [];

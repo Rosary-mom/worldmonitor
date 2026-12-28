@@ -278,9 +278,15 @@ async function fetchQueryRegion(region: QueryRegion): Promise<RegionResult> {
         if (response.status === 429) {
           console.warn(`[Military Flights] Rate limited for ${region.name}`);
         }
+        if (response.status === 503 || response.status === 502 || response.status === 504) {
+          return { name: region.name, flights: [], ok: false };
+        }
         continue;
       }
-      const data: OpenSkyResponse = await response.json();
+      const data: OpenSkyResponse & { configured?: boolean } = await response.json();
+      if (data && data.configured === false) {
+        return { name: region.name, flights: [], ok: true };
+      }
       return { name: region.name, flights: parseOpenSkyResponse(data), ok: true };
     }
     return { name: region.name, flights: [], ok: false };
@@ -526,7 +532,7 @@ export async function fetchMilitaryFlights(): Promise<{
     let flights = await fetchFromOpenSky();
 
     if (flights.length === 0) {
-      throw new Error('No flights returned — upstream may be down');
+      return { flights: [], clusters: [] };
     }
 
     // Enrich with Wingbits aircraft details (owner, operator, type)

@@ -31,7 +31,7 @@ export const listEarthquakes: SeismologyServiceHandler['listEarthquakes'] = asyn
   const cached = await cachedFetchJson<{ earthquakes: ListEarthquakesResponse['earthquakes'] }>(CACHE_KEY, CACHE_TTL, async () => {
     const response = await fetch(USGS_FEED_URL, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(8_000),
     });
 
     if (!response.ok) {

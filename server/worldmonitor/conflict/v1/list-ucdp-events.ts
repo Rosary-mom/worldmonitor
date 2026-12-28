@@ -73,7 +73,7 @@ async function fetchGedPage(version: string, page: number): Promise<any> {
     `https://ucdpapi.pcr.uu.se/api/gedevents/${version}?pagesize=${UCDP_PAGE_SIZE}&page=${page}`,
     {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8000),
     },
   );
   if (!response.ok) {

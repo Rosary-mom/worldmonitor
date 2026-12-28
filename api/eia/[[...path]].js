@@ -1,7 +1,7 @@
 // EIA (Energy Information Administration) API proxy
 // Keeps API key server-side
 import { getCorsHeaders, isDisallowedOrigin } from '../_cors.js';
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 export default async function handler(req) {
   const cors = getCorsHeaders(req);
@@ -32,7 +32,11 @@ export default async function handler(req) {
       reason: 'EIA_API_KEY not configured',
     }, {
       status: 200,
-      headers: cors,
+      headers: {
+        ...cors,
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600',
+        'CDN-Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600',
+      },
     });
   }
 

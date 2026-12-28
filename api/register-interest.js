@@ -1,4 +1,4 @@
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 import { ConvexHttpClient } from 'convex/browser';
 import { getCorsHeaders, isDisallowedOrigin } from './_cors.js';
@@ -70,9 +70,13 @@ export default async function handler(req) {
 
   const convexUrl = process.env.CONVEX_URL;
   if (!convexUrl) {
-    return new Response(JSON.stringify({ error: 'Registration service unavailable' }), {
-      status: 503,
-      headers: { 'Content-Type': 'application/json', ...cors },
+    return new Response(JSON.stringify({ error: 'Registration service unavailable', configured: false }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'private, no-store',
+        ...cors,
+      },
     });
   }
 

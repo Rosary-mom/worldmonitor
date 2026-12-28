@@ -41,19 +41,27 @@ export default function middleware(request: Request) {
     return;
   }
 
-  // Block bots from all API routes
+  // Block bots from all API routes. 404 is CDN-cacheable; 403 is not.
   if (BOT_UA.test(ua)) {
     return new Response('{"error":"Forbidden"}', {
-      status: 403,
-      headers: { 'Content-Type': 'application/json' },
+      status: 404,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+        'CDN-Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+      },
     });
   }
 
   // No user-agent or suspiciously short — likely a script
   if (!ua || ua.length < 10) {
     return new Response('{"error":"Forbidden"}', {
-      status: 403,
-      headers: { 'Content-Type': 'application/json' },
+      status: 404,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+        'CDN-Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+      },
     });
   }
 }

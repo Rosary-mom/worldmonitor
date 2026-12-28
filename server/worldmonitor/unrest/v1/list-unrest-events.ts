@@ -93,7 +93,7 @@ async function fetchGdeltEvents(): Promise<UnrestEvent[]> {
 
     const response = await fetch(`${GDELT_GEO_URL}?${params}`, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) return [];

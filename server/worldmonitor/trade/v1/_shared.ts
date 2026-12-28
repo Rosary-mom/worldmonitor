@@ -69,7 +69,7 @@ export async function wtoFetch(
         'Ocp-Apim-Subscription-Key': apiKey,
         'User-Agent': CHROME_UA,
       },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8000),
     });
 
     // 204 = No Content (valid query, no matching data)

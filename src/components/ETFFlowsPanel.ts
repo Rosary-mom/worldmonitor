@@ -3,6 +3,7 @@ import { t } from '@/services/i18n';
 import { escapeHtml } from '@/utils/sanitize';
 import { MarketServiceClient } from '@/generated/client/worldmonitor/market/v1/service_client';
 import type { ListEtfFlowsResponse } from '@/generated/client/worldmonitor/market/v1/service_client';
+import { startVisiblePoll } from '@/services/visible-poll';
 
 type ETFFlowsResult = ListEtfFlowsResponse;
 
@@ -29,20 +30,20 @@ export class ETFFlowsPanel extends Panel {
   private data: ETFFlowsResult | null = null;
   private loading = true;
   private error: string | null = null;
-  private refreshInterval: ReturnType<typeof setInterval> | null = null;
+  private stopRefresh: (() => void) | null = null;
 
   constructor() {
     super({ id: 'etf-flows', title: t('panels.etfFlows'), showCount: false });
     // Delay initial fetch by 8s to avoid competing with stock/commodity Yahoo calls
     // during cold start — all share a global yahooGate() rate limiter on the sidecar
     setTimeout(() => void this.fetchData(), 8_000);
-    this.refreshInterval = setInterval(() => this.fetchData(), 3 * 60000);
+    this.stopRefresh = startVisiblePoll(() => void this.fetchData());
   }
 
   public destroy(): void {
-    if (this.refreshInterval) {
-      clearInterval(this.refreshInterval);
-      this.refreshInterval = null;
+    if (this.stopRefresh) {
+      this.stopRefresh();
+      this.stopRefresh = null;
     }
   }
 

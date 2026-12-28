@@ -32,7 +32,7 @@ async function fetchTrendingRepos(req: ListTrendingReposRequest): Promise<Github
   try {
     const response = await fetch(primaryUrl, {
       headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) throw new Error('Primary API failed');
@@ -43,7 +43,7 @@ async function fetchTrendingRepos(req: ListTrendingReposRequest): Promise<Github
       const fallbackUrl = `https://gh-trending-api.herokuapp.com/repositories/${language}?since=${period}`;
       const fallbackResponse = await fetch(fallbackUrl, {
         headers: { Accept: 'application/json', 'User-Agent': CHROME_UA },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(8000),
       });
 
       if (!fallbackResponse.ok) return [];

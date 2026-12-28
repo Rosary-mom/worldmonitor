@@ -20,6 +20,13 @@ describe('deploy/cache configuration guardrails', () => {
     assert.equal(getCacheHeaderValue('/index.html'), 'no-cache, no-store, must-revalidate');
   });
 
+  it('caps serverless function duration at 10 seconds', () => {
+    assert.equal(vercelConfig.functions['api/**/*.js'].maxDuration, 10);
+    assert.equal(vercelConfig.functions['api/**/*.ts'].maxDuration, 10);
+    assert.equal(vercelConfig.functions['api/*.js'], undefined);
+    assert.equal(vercelConfig.functions['api/*.ts'], undefined);
+  });
+
   it('keeps immutable caching for hashed static assets', () => {
     assert.equal(
       getCacheHeaderValue('/assets/(.*)'),

@@ -27,7 +27,7 @@ export async function getAircraftDetails(
     const result = await cachedFetchJson<GetAircraftDetailsResponse>(cacheKey, REDIS_CACHE_TTL, async () => {
       const resp = await fetch(`https://customer-api.wingbits.com/v1/flights/details/${icao24}`, {
         headers: { 'x-api-key': apiKey, Accept: 'application/json', 'User-Agent': CHROME_UA },
-        signal: AbortSignal.timeout(10_000),
+        signal: AbortSignal.timeout(8_000),
       });
 
       if (!resp.ok) return null;

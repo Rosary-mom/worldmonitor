@@ -541,7 +541,7 @@ export function getMilitaryVesselStatus(): { connected: boolean; vessels: number
 }
 
 // Cache TTL
-const CACHE_TTL = 30 * 1000; // 30 seconds
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
 /**
  * Main function to get military vessels

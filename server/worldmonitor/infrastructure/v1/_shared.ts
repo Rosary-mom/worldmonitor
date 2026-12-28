@@ -4,7 +4,7 @@ declare const process: { env: Record<string, string | undefined> };
 // Constants
 // ========================================================================
 
-export const UPSTREAM_TIMEOUT_MS = 10_000;
+export const UPSTREAM_TIMEOUT_MS = 8_000;
 
 // Temporal baseline constants
 export const BASELINE_TTL = 7776000; // 90 days in seconds

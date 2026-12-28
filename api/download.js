@@ -1,5 +1,5 @@
 // Non-sebuf: returns XML/HTML, stays as standalone Vercel function
-export const config = { runtime: 'edge' };
+export const config = { runtime: 'edge', maxDuration: 10 };
 
 const RELEASES_URL = 'https://api.github.com/repos/koala73/worldmonitor/releases/latest';
 const RELEASES_PAGE = 'https://github.com/koala73/worldmonitor/releases/latest';
@@ -52,6 +52,7 @@ export default async function handler(req) {
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'WorldMonitor-Download-Redirect',
       },
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!res.ok) {

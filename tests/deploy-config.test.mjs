@@ -23,6 +23,8 @@ describe('deploy/cache configuration guardrails', () => {
   it('caps serverless function duration at 10 seconds', () => {
     assert.equal(vercelConfig.functions['api/**/*.js'].maxDuration, 10);
     assert.equal(vercelConfig.functions['api/**/*.ts'].maxDuration, 10);
+    assert.equal(vercelConfig.functions['api/*.js'], undefined);
+    assert.equal(vercelConfig.functions['api/*.ts'], undefined);
   });
 
   it('keeps immutable caching for hashed static assets', () => {

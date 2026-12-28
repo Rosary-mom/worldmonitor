@@ -32,6 +32,7 @@ describe('fluid CPU budget guardrails', () => {
     const vercelConfig = JSON.parse(readSrc('vercel.json'));
     assert.equal(vercelConfig.functions['api/**/*.js'].maxDuration, 10);
     assert.equal(vercelConfig.functions['api/**/*.ts'].maxDuration, 10);
+    assert.equal(vercelConfig.functions['api/*.js'], undefined);
 
     for (const file of collectApiHandlers(resolve(root, 'api'))) {
       const src = readFileSync(file, 'utf-8');

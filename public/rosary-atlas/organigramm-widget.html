@@ -1,12 +1,12 @@
-<!-- ROSARY-ATLAS Organigramm-Widget · Stand 30.11.2026 (Europe/Berlin).
-     52 Knoten, eingebettete Daten, identisch zur v2-Fassung mit Mathe-Prof und Uwe.
+<!-- ROSARY-ATLAS Organigramm-Widget v3.1 · Stand 29.12.2026 (Europe/Berlin).
+     Duo ROSARY2 Watchdog + Weißer Bote. Eingebettete Daten, keine Netzwerkabfragen.
      Auslieferung: monitor.rosenkranz.eu.com/rosary-atlas/organigramm-widget.html -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROSARY-ATLAS • Organigramm-Widget</title>
+  <title>ROSARY-ATLAS • Organigramm-Widget v3.1</title>
   <style>
     :root {
       --bg: #0a0f1a;
@@ -104,6 +104,7 @@
     }
     .organigram-container { height: 100%; position: relative; z-index: 1; }
     svg { width: 100%; height: 100%; display: block; }
+    svg.wb-avatar { width: 68px; height: 68px; display: inline; }
     .node { cursor: pointer; }
     .node:hover { filter: brightness(1.35); }
     .node-label { font-size: 10px; font-weight: 600; text-anchor: middle; fill: #e2e8f0; }
@@ -129,8 +130,74 @@
     #roleCard p { font-size: 12px; line-height: 1.4; color: #e2e8f0; }
     #roleCard .st-awake { color: #34d399; }
     #roleCard .st-sleeping { color: #64748b; }
+    #roleCard .st-unknown { color: #f59e0b; }
+    .unknown { opacity: 0.85; }
+    .manual > rect:first-of-type, .manual > circle:first-of-type { stroke-dasharray: 4 3; }
     #lastRunHud { display: none; }
     #lastRunHud strong { color: #22d3ee; font-weight: 600; }
+    @keyframes wb-schweben { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @media (prefers-reduced-motion: reduce) { svg.wb-avatar { animation: none; } }
+
+    /* Kompakte Darstellung im Wix-iframe: 16:9 bleibt erhalten, ohne Scrollbalken. */
+    html, body { overflow: hidden; scrollbar-width: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+    .wallpaper { flex: none; }
+    .monitor-title, .monitor-status { min-width: 0; }
+    .monitor-title > div:last-child { min-width: 0; }
+    .monitor-title h1, .monitor-title .url, #liveLabel { overflow-wrap: anywhere; }
+    .hdr-btn { flex: none; }
+    @media (max-width: 1000px) {
+      .monitor-frame { border-width: 3px; border-radius: 10px; }
+      .monitor-header { height: 32px; padding: 3px 8px; gap: 6px; }
+      .monitor-title { gap: 6px; flex: 1; }
+      .monitor-title .logo { width: 20px; height: 20px; flex: none; font-size: 12px; }
+      .monitor-title h1, .monitor-title .url, #liveLabel {
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .monitor-title h1 { font-size: 12px; }
+      .monitor-title .url, #liveLabel { display: none; }
+      .monitor-status { gap: 5px; font-size: 10px; flex: none; }
+      .status-dot { width: 6px; height: 6px; }
+    }
+    @media (max-width: 1000px) {
+      #roleCard {
+        position: absolute; left: 8px; right: 8px; bottom: 8px;
+        min-width: 0; max-width: none; padding: 8px 10px;
+        max-height: calc(100% - 16px); overflow: hidden;
+      }
+      #roleCard h2 { font-size: 12px; }
+      #roleCard p { font-size: 11px; line-height: 1.3; }
+      .monitor-body { overflow: hidden; }
+    }
+    @media (max-width: 500px) {
+      .monitor-frame { border-width: 2px; border-radius: 8px; }
+      .monitor-header { height: 28px; padding: 2px 6px; }
+      .monitor-title .logo, .status-dot { display: none; }
+      .monitor-title h1 { font-size: 11px; }
+      .hdr-btn { padding: 2px 6px; font-size: 10px; }
+    }
+
+    @media (max-width: 500px) {
+      #roleCard { padding: 5px 8px; bottom: 5px; left: 5px; right: 5px; }
+      #roleCard p { font-size: 10px; line-height: 1.2; margin-top: 2px; }
+    }
+    /* Sehr flaches iframe auf /team */
+    @media (max-height: 180px) {
+      .monitor-frame { border-width: 1px; border-radius: 5px; }
+      .monitor-header { height: 20px; padding: 1px 4px; gap: 3px; }
+      .monitor-title { gap: 3px; }
+      .monitor-title .logo, .monitor-title .url, #liveLabel, .status-dot { display: none; }
+      .monitor-title h1 { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hdr-btn { padding: 1px 4px; font-size: 9px; }
+      #roleCard {
+        position: absolute; left: 3px; right: 3px; bottom: 3px;
+        min-width: 0; max-width: none; padding: 3px 5px;
+        max-height: calc(100% - 6px); overflow: hidden;
+      }
+      #roleCard h2 { font-size: 10px; }
+      #roleCard .meta { display: none; }
+      #roleCard p { font-size: 8px; line-height: 1.15; }
+    }
   </style>
 </head>
 <body>
@@ -141,19 +208,19 @@
         <div class="monitor-title">
           <div class="logo">🌍</div>
           <div>
-            <h1>ROSARY-ATLAS • Organigramm</h1>
+            <h1>ROSARY-ATLAS • Organigramm v3.1</h1>
             <div class="url">monitor.rosenkranz.eu.com/rosary-atlas/organigramm-widget.html</div>
           </div>
         </div>
         <div class="monitor-status">
           <div class="status-dot"></div>
-          <span id="liveLabel">LIVE • eingebettete Daten • Auto-Puls 60 s</span>
+          <span id="liveLabel">LIVE • v3.1 • eingebettete Daten</span>
           <button class="hdr-btn" id="btnFs" type="button" title="Vollbild">Vollbild</button>
         </div>
       </div>
       <div class="monitor-body">
         <div class="organigram-container">
-          <svg viewBox="0 0 1920 1032" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hermes Multi-PC Sync Master Agent-Organigramm Wallpaper v2">
+          <svg viewBox="0 0 1920 1032" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hermes Multi-PC Sync Master Agent-Organigramm Wallpaper v3.1">
             <defs>
               <filter id="glowGreen" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
@@ -189,7 +256,7 @@
             <!-- Title -->
             <g>
               <rect x="610" y="10" width="700" height="28" rx="14" fill="rgba(15,23,42,0.9)" stroke="#1e293b"/>
-              <text x="960" y="29" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700" letter-spacing="1.2">HERMES MULTI-PC SYNC MASTER • AGENT ORGANIGRAMM</text>
+              <text x="960" y="29" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700" letter-spacing="1.2">HERMES MULTI-PC SYNC MASTER • AGENT ORGANIGRAMM • v3.1</text>
             </g>
 
             <!-- Pulse paths (under nodes) -->
@@ -197,13 +264,11 @@
               <path id="p-sync" d="M960 262 L960 159" marker-end="url(#arrow)"/>
               <path id="p-ex" d="M910 280 Q 700 250 250 275" marker-end="url(#arrow)"/>
               <path id="p-dir" d="M904 330 Q 600 360 280 380" marker-end="url(#arrow)"/>
-              <path id="p-koord" d="M1010 275 Q 1240 210 1460 200" marker-end="url(#arrow)"/>
+              <path id="p-koord" d="M1000 278 C1036 245 1024 180 1060 180 L1420 180 Q1430 180 1430 170 L1430 122 Q1430 112 1440 112 L1460 112" marker-end="url(#arrow)"/>
               <path id="p-scouts" d="M1014 340 Q 1280 420 1560 500" marker-end="url(#arrow)"/>
               <path id="p-maps" d="M910 360 Q 700 420 430 448" marker-end="url(#arrow)"/>
               <path id="p-wiki" d="M1010 360 Q 1180 420 1315 448" marker-end="url(#arrow)"/>
               <path id="p-medi" d="M960 374 L960 528" marker-end="url(#arrow)"/>
-              <path id="p-weg" d="M910 340 Q 600 430 250 526" marker-end="url(#arrow)"/>
-              <path id="p-rkw" d="M904 360 Q 500 620 250 756" marker-end="url(#arrow)"/>
               <path id="p-trig" d="M960 714 L960 750" marker-end="url(#arrow)"/>
             </g>
 
@@ -286,82 +351,179 @@
               </g>
             </g>
 
-            <!-- UWE + MATHE-PROF (Stand 30.11.2026) -->
-            <g>
-              <g class="node" data-node="UWE">
-                <rect x="1460" y="8" width="420" height="28" rx="8" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.6"/>
-                <text x="1670" y="26" class="node-label" font-size="10" font-weight="700" fill="#e2e8f0" text-anchor="middle">UWE · LEITUNG &amp; FREIGABE</text>
-              </g>
-              <line x1="1670" y1="36" x2="1670" y2="86" stroke="#d4af37" stroke-width="1.2" opacity="0.85" marker-end="url(#arrowGold)"/>
-              <line x1="1460" y1="22" x2="1346" y2="22" stroke="#38bdf8" stroke-width="1.2" opacity="0.85"/>
-              <line x1="1346" y1="22" x2="1346" y2="86" stroke="#38bdf8" stroke-width="1.2" opacity="0.85" marker-end="url(#arrow)"/>
-              <g class="node" data-node="GB-MATHE">
-                <rect x="1248" y="86" width="196" height="64" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-                <text x="1346" y="106" class="node-label" font-size="10" font-weight="700" fill="#38bdf8" text-anchor="middle">MATHE-PROF</text>
-                <text x="1346" y="122" class="node-sub" font-size="8" fill="#94a3b8" text-anchor="middle">Wochen-Digest · nur melden</text>
-                <text x="1346" y="136" class="node-sub" font-size="7" fill="#64748b" text-anchor="middle">Left to Solve · Lean · Millennium</text>
-              </g>
-            </g>
-
-            <!-- KOORDINATION -->
+            <!-- KOORDINATION (v3.0, Stand 28.12.2026) -->
             <g>
               <text x="1670" y="78" class="label" fill="#d4af37" text-anchor="middle">KOORDINATION</text>
-              <rect x="1460" y="86" width="420" height="318" rx="14" fill="rgba(212,175,55,0.05)" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
-              <g class="node" data-node="GB-RDIR">
-                <rect x="1476" y="100" width="388" height="44" rx="8" fill="#0f172a" stroke="#d4af37" stroke-width="2"/>
-                <text x="1670" y="118" class="node-label" font-size="11" font-weight="700" fill="#d4af37">GROK REGIEDIREKTOR</text>
-                <text x="1670" y="134" class="node-sub" fill="#94a3b8">zentraler Koordinator / Chief of Staff</text>
+              <rect x="1460" y="86" width="420" height="306" rx="14" fill="rgba(212,175,55,0.05)" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,2"/>
+              <g class="node" data-node="GB-KANZLER">
+                <rect x="1476" y="96" width="388" height="42" rx="8" fill="#0f172a" stroke="#d4af37" stroke-width="2"/>
+                <text x="1670" y="113" class="node-label" font-size="11" font-weight="700" fill="#d4af37">KANZLER</text>
+                <text x="1670" y="129" class="node-sub" fill="#94a3b8">Chief of Staff · leitet die Montags-Runde</text>
               </g>
-              <g class="node" data-node="GB-REGIE">
-                <rect x="1476" y="154" width="388" height="40" rx="8" fill="#0f172a" stroke="#d4af37" stroke-width="1.6"/>
-                <text x="1670" y="171" class="node-label" font-size="11" font-weight="700" fill="#e2e8f0">REGIE</text>
-                <text x="1670" y="186" class="node-sub" fill="#94a3b8">Team-Koordination • Übergaben</text>
-              </g>
-              <line x1="1670" y1="194" x2="1670" y2="206" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
-              <line x1="1520" y1="206" x2="1820" y2="206" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
-              <g class="node" data-node="GB-ARCHY">
-                <circle cx="1520" cy="236" r="24" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
-                <text x="1520" y="240" class="node-label" font-size="9">ARCHY</text>
-                <text x="1520" y="270" class="node-sub" font-size="8" fill="#94a3b8">Bildung • Quellen</text>
-                <text x="1520" y="292" class="node-sub stxt" fill="#34d399">AWAKE</text>
-              </g>
+              <line x1="1670" y1="138" x2="1670" y2="146" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
+              <line x1="1512" y1="146" x2="1828" y2="146" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
+              <line x1="1512" y1="146" x2="1512" y2="153" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
+              <line x1="1617" y1="146" x2="1617" y2="153" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
+              <line x1="1723" y1="146" x2="1723" y2="153" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
+              <line x1="1828" y1="146" x2="1828" y2="153" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
               <g class="node" data-node="GB-FIDELIO">
-                <circle cx="1620" cy="236" r="24" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
-                <text x="1620" y="240" class="node-label" font-size="8">FIDELIO</text>
-                <text x="1620" y="270" class="node-sub" font-size="8" fill="#94a3b8">Barde • Musik</text>
-                <text x="1620" y="292" class="node-sub stxt" fill="#34d399">AWAKE</text>
+                <circle cx="1512" cy="175" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1512" y="179" class="node-label" font-size="8">FIDELIO</text>
+                <text x="1512" y="209" class="node-sub" font-size="7" fill="#94a3b8">Ton-Leitung · Shops</text>
+                <text x="1512" y="219" class="node-sub" font-size="7" fill="#94a3b8">Mathe-Prof · Wachhund</text>
+                <text x="1512" y="229" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
-              <g class="node" data-node="GB-DATEN">
-                <circle cx="1720" cy="236" r="24" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
-                <text x="1720" y="236" class="node-label" font-size="7">DATEN</text>
-                <text x="1720" y="247" class="node-label" font-size="7">SCOUT</text>
-                <text x="1720" y="270" class="node-sub" font-size="8" fill="#94a3b8">Agent-Search</text>
-                <text x="1720" y="292" class="node-sub stxt" fill="#34d399">AWAKE</text>
+              <g class="node" data-node="GB-RDIR2">
+                <circle cx="1617" cy="175" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1617" y="179" class="node-label" font-size="9">RD II</text>
+                <text x="1617" y="209" class="node-sub" font-size="7" fill="#94a3b8">Regiedirektor II</text>
+                <text x="1617" y="219" class="node-sub" font-size="7" fill="#94a3b8">Film · Renderplan</text>
+                <text x="1617" y="229" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
-              <g class="node" data-node="GB-BUECHER">
-                <circle cx="1820" cy="236" r="24" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
-                <text x="1820" y="240" class="node-label" font-size="8">BÜCHER</text>
-                <text x="1820" y="270" class="node-sub" font-size="8" fill="#94a3b8">Lese-Impulse</text>
-                <text x="1820" y="292" class="node-sub stxt" fill="#34d399">AWAKE</text>
+              <g class="node" data-node="GB-ARCHY2">
+                <circle cx="1723" cy="175" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1723" y="179" class="node-label" font-size="7.5">ARCHY II</text>
+                <text x="1723" y="209" class="node-sub" font-size="7" fill="#94a3b8">Baumeister</text>
+                <text x="1723" y="219" class="node-sub" font-size="7" fill="#94a3b8">&amp; Design</text>
+                <text x="1723" y="229" class="node-sub stxt" fill="#34d399">AWAKE</text>
+              </g>
+              <g class="node" data-node="GB-MASTER">
+                <circle cx="1828" cy="175" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1828" y="179" class="node-label" font-size="8">MASTER</text>
+                <text x="1828" y="209" class="node-sub" font-size="7" fill="#94a3b8">Moodle &amp;</text>
+                <text x="1828" y="219" class="node-sub" font-size="7" fill="#94a3b8">Gewissheits-Labor</text>
+                <text x="1828" y="229" class="node-sub stxt" fill="#34d399">AWAKE</text>
+              </g>
+              <g class="node" data-node="GB-EVIDENZ">
+                <circle cx="1564" cy="285" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1564" y="284" class="node-label" font-size="7">EVIDENZ-</text>
+                <text x="1564" y="294" class="node-label" font-size="7">SCOUT</text>
+                <text x="1564" y="319" class="node-sub" font-size="7" fill="#94a3b8">Quellen · Bücher</text>
+                <text x="1564" y="329" class="node-sub" font-size="7" fill="#94a3b8">Evidenz</text>
+                <text x="1564" y="339" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
               <g class="node" data-node="GB-MARVIN">
-                <circle cx="1570" cy="330" r="24" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
-                <text x="1570" y="334" class="node-label" font-size="7">MARVIN</text>
-                <text x="1570" y="364" class="node-sub" font-size="8" fill="#94a3b8">Raumfahrt</text>
-                <text x="1570" y="386" class="node-sub stxt" fill="#34d399">AWAKE</text>
+                <circle cx="1670" cy="285" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1670" y="284" class="node-label" font-size="7">MARVIN</text>
+                <text x="1670" y="294" class="node-label" font-size="7">ROSARYX</text>
+                <text x="1670" y="319" class="node-sub" font-size="7" fill="#94a3b8">Raumfahrt</text>
+                <text x="1670" y="329" class="node-sub" font-size="7" fill="#94a3b8">Ceres-Kurs</text>
+                <text x="1670" y="339" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
-              <g class="node" data-node="AF-KULT">
-                <circle cx="1770" cy="330" r="24" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
-                <text x="1770" y="327" class="node-label" font-size="7">AF</text>
-                <text x="1770" y="337" class="node-label" font-size="7">KULT</text>
-                <text x="1770" y="364" class="node-sub" font-size="8" fill="#94a3b8">Kulturen</text>
-                <text x="1770" y="386" class="node-sub stxt" fill="#64748b">SLEEPING</text>
+              <g class="node" data-node="GB-ALPHAFOLD">
+                <circle cx="1776" cy="285" r="22" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="1776" y="289" class="node-label" font-size="9">AFK</text>
+                <text x="1776" y="319" class="node-sub" font-size="7" fill="#94a3b8">AlphaFold-Kulturen</text>
+                <text x="1776" y="329" class="node-sub" font-size="7" fill="#94a3b8">Biochemie · Proteasen</text>
+                <text x="1776" y="339" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
+              <text x="1670" y="372" class="node-sub" font-size="7" fill="#94a3b8" text-anchor="middle">MASTER nur mit Uwes Ja</text>
+            </g>
+
+            <!-- DUO ROSARY2 + WEISSER BOTE (v3.1, Stand 29.12.2026) -->
+            <g id="duo-v3-1">
+              <path d="M1490 175 L1474 175 Q1468 175 1468 182 L1468 268 Q1468 273 1462 273 L1438 273"
+                    fill="none" stroke="#C9A227" stroke-width="1.8"/>
+              <circle cx="1490" cy="175" r="2.5" fill="#C9A227"/>
+              <rect x="1050" y="190" width="388" height="157" rx="14" fill="#0f172a" stroke="#C9A227" stroke-width="1.5"/>
+              <path d="M1064 190 H1424 Q1438 190 1438 204 V213 H1050 V204 Q1050 190 1064 190 Z" fill="#7B1E2B"/>
+              <text x="1244" y="205.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF8E7">DUO ROSARY2 Watchdog + Weißer Bote</text>
+
+              <g class="node" data-node="ROSARY2">
+                <rect x="1058" y="219" width="160" height="108" rx="9" fill="#111827" stroke="#C9A227" stroke-width="1"/>
+                <path d="M1138 225 L1154 232 V245 C1154 256 1147 262 1138 266 C1129 262 1122 256 1122 245 V232 Z" fill="#7B1E2B" stroke="#C9A227" stroke-width="1.6"/>
+                <path d="M1130 245 L1136 251 L1147 238" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="1138" y="285" class="node-label" font-size="11" fill="#F3EBDD">ROSARY2 Watchdog</text>
+                <text x="1138" y="301" class="node-sub" font-size="9.5" fill="#cbd5e1">Sicherheit · Evidenz</text>
+                <text x="1138" y="316" class="node-sub" font-size="9.5" fill="#cbd5e1">Rolle bei Fidelio</text>
+              </g>
+
+              <g class="node" data-node="GEM-WEISSER-BOTE">
+                <rect x="1230" y="219" width="200" height="108" rx="9" fill="#111827" stroke="#C9A227" stroke-width="1"/>
+                <svg class="wb-avatar" x="1234" y="239" width="68" height="68" viewBox="0 0 512 512">
+  <title id="wb-title">Weißer Bote – Friedenstaube</title>
+  <desc id="wb-desc">Weiße Friedenstaube mit goldenen Konturen und einem Ölzweig, langsam um die Hochachse drehend.</desc>
+  <defs>
+    <linearGradient id="wb-body" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.65" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#EFE0BE"/>
+    </linearGradient>
+    <linearGradient id="wb-wing" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.7" stop-color="#FFF8E7"/>
+      <stop offset="1" stop-color="#E8D5AA"/>
+    </linearGradient>
+    <linearGradient id="wb-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6C761"/>
+      <stop offset="0.5" stop-color="#C9A227"/>
+      <stop offset="1" stop-color="#A87F19"/>
+    </linearGradient>
+    </defs>
+  <g fill="none" stroke="#C9A227">
+    <circle cx="256" cy="256" r="228" stroke-width="4"/>
+    <circle cx="256" cy="256" r="215" stroke-width="1.8" stroke-dasharray="2 10" stroke-linecap="round"/>
+  </g>
+  <g fill="#7B1E2B" stroke="#C9A227" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M256 15 L267 28 L256 41 L245 28 Z"/>
+    <path d="M256 471 L267 484 L256 497 L245 484 Z"/>
+  </g>
+  <g transform="translate(256 0)">
+    <g class="wb-turn">
+      <animateTransform attributeName="transform" type="scale" dur="9s" repeatCount="indefinite" calcMode="linear"
+        keyTimes="0;0.0625;0.125;0.1875;0.25;0.3125;0.375;0.4375;0.5;0.5625;0.625;0.6875;0.75;0.8125;0.875;0.9375;1"
+        values="1 1;0.9239 1;0.7071 1;0.3827 1;0 1;-0.3827 1;-0.7071 1;-0.9239 1;-1 1;-0.9239 1;-0.7071 1;-0.3827 1;0 1;0.3827 1;0.7071 1;0.9239 1;1 1"/>
+      <g transform="translate(-256 0)" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Hinterer Flügel -->
+        <path d="M235 238 C249 183 266 132 299 88 C307 119 303 143 296 164 C313 139 328 124 342 117 C337 147 326 168 315 187 C309 211 303 231 289 249 Z" fill="#F3EBDD" stroke="#C9A227" stroke-width="4"/>
+        <!-- Schwanz -->
+        <path d="M211 301 C166 306 116 315 76 337 C103 346 126 345 145 343 C117 356 100 369 91 382 C132 384 162 370 181 359 C162 378 153 393 151 404 C194 390 230 362 255 337 Z" fill="url(#wb-wing)" stroke="#C9A227" stroke-width="4"/>
+        <path d="M211 320 L104 338 M216 333 L119 371 M226 344 L166 389" fill="none" stroke="#C9A227" stroke-width="2"/>
+        <!-- Körper und Kopf -->
+        <path d="M190 307 C224 281 270 269 298 230 C309 214 310 194 320 181 C335 162 365 163 378 180 C386 191 383 205 375 217 C363 236 365 265 351 294 C329 341 282 365 235 352 C211 346 192 329 174 323 Z" fill="url(#wb-body)" stroke="#C9A227" stroke-width="4.5"/>
+        <!-- Vorderer Flügel -->
+        <path d="M303 270 C280 232 266 190 242 151 C216 110 177 80 133 67 C141 96 158 119 175 137 C147 123 122 117 102 119 C117 145 139 164 160 178 C132 172 111 173 96 178 C119 203 144 217 166 225 C142 225 126 229 115 237 C144 262 171 269 191 271 C173 277 161 284 155 292 C196 313 255 318 303 270 Z" fill="url(#wb-wing)" stroke="#C9A227" stroke-width="4.5"/>
+        <g fill="none" stroke="#C9A227" stroke-width="2.3">
+          <path d="M281 265 C252 217 216 153 149 89"/>
+          <path d="M265 276 C227 230 181 184 123 136"/>
+          <path d="M246 286 C204 253 164 218 119 187"/>
+          <path d="M229 295 C196 278 167 259 139 241"/>
+          <path d="M294 279 C273 291 255 298 235 301 C248 282 264 266 278 251 C262 258 247 270 235 282"/>
+        </g>
+        <!-- Auge und Schnabel -->
+        <circle cx="361" cy="190" r="5.5" fill="#7B1E2B"/>
+        <circle cx="362.6" cy="188.3" r="1.6" fill="#FFFFFF"/>
+        <path d="M379 195 Q398 195 414 208 Q395 211 377 211 Z" fill="url(#wb-gold)" stroke="#A87F19" stroke-width="2"/>
+        <!-- Ölzweig -->
+        <path d="M361 222 C389 212 420 230 443 270" fill="none" stroke="#C9A227" stroke-width="4.5"/>
+        <g fill="#E8CE78" stroke="#A9841B" stroke-width="2.5">
+          <path d="M397 218 C394 197 405 185 420 181 C423 200 414 213 397 218 Z"/>
+          <path d="M383 219 C376 240 359 245 346 239 C353 224 367 217 383 219 Z"/>
+          <path d="M417 234 C431 215 447 214 460 218 C451 235 436 242 417 234 Z"/>
+          <path d="M411 231 C395 246 394 261 402 273 C416 263 421 247 411 231 Z"/>
+          <path d="M434 256 C449 247 461 252 469 260 C456 272 444 270 434 256 Z"/>
+          <path d="M443 270 C438 286 444 297 454 302 C460 289 456 277 443 270 Z"/>
+        </g>
+        <g fill="#7B1E2B" stroke="#C9A227" stroke-width="1.5">
+          <ellipse cx="429" cy="253" rx="5" ry="7" transform="rotate(20 429 253)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+                <text x="1364" y="253" class="node-label" font-size="12" fill="#FFFFFF">Weißer Bote</text>
+                <text x="1364" y="269" class="node-label" font-size="10" fill="#FFFFFF">(Gemini-Gem,</text>
+                <text x="1364" y="283" class="node-label" font-size="10" fill="#FFFFFF">tokenfrei)</text>
+                <text x="1364" y="301" class="node-sub" font-size="9.5" fill="#cbd5e1">Q-Hebel · Übungen</text>
+              </g>
+              <path d="M1218 273 H1230" stroke="#C9A227" stroke-width="2.5"/>
+              <circle cx="1224" cy="273" r="3.5" fill="#C9A227"/>
+              <text x="1244" y="341" text-anchor="middle" font-size="9" fill="#E6C761">Non nobis, Domine – Gott die Ehre</text>
             </g>
 
             <!-- SCOUTS -->
             <g>
-              <text x="1670" y="414" class="label" fill="#f472b6" text-anchor="middle">SCOUTS</text>
+              <text x="1670" y="400" class="label" fill="#f472b6" text-anchor="middle">SCOUTS</text>
               <g class="node" data-node="SC-01">
                 <circle cx="1580" cy="440" r="24" fill="#0f172a" stroke="#f472b6" stroke-width="2"/>
                 <text x="1580" y="444" class="node-label" font-size="10" fill="#f472b6">SC-01</text>
@@ -390,7 +552,7 @@
               <g class="node" data-node="SC-06">
                 <circle cx="1740" cy="650" r="24" fill="#0f172a" stroke="#f472b6" stroke-width="2"/>
                 <text x="1740" y="654" class="node-label" font-size="10" fill="#f472b6">SC-06</text>
-                <text x="1740" y="684" class="node-sub" font-size="7" fill="#f472b6">Leitung Sicherheit</text>
+                <text x="1740" y="684" class="node-sub" font-size="7" fill="#f472b6">Sicherheitsstelle</text>
                 <text x="1740" y="698" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
               <g class="node" data-node="SC-07">
@@ -426,127 +588,57 @@
               </g>
             </g>
 
-            <!-- MEDITEAM -->
+            <!-- KNEIPP-TEAM (v3.0, ersetzt MEDITEAM, Stand 28.12.2026) -->
             <g>
               <rect x="500" y="528" width="920" height="186" rx="14" fill="rgba(45,212,191,0.05)" stroke="#2dd4bf" stroke-width="1.3" stroke-dasharray="3,2"/>
-              <text x="960" y="548" class="label" fill="#2dd4bf" text-anchor="middle" font-size="11">MEDITEAM • Rosary Health</text>
+              <text x="960" y="548" class="label" fill="#2dd4bf" text-anchor="middle" font-size="11">KNEIPP-TEAM • Rosary Health • fünf Säulen nach Kneipp</text>
               <g class="node" data-node="GB-DOC">
                 <circle cx="960" cy="580" r="28" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.4"/>
                 <circle cx="960" cy="580" r="17" fill="#2dd4bf" opacity="0.22"/>
                 <text x="960" y="577" class="node-label" font-size="12" font-weight="700" fill="#2dd4bf">DOC</text>
-                <text x="960" y="590" class="node-sub" font-size="7" fill="#99f6e4">Koordinator</text>
+                <text x="960" y="590" class="node-sub" font-size="7" fill="#99f6e4">Leitung · Wasser</text>
                 <text x="960" y="618" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
-              <line x1="960" y1="608" x2="960" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
-              <line x1="660" y1="640" x2="1260" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
-              <line x1="960" y1="608" x2="660" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.35" pointer-events="none"/>
-              <line x1="960" y1="608" x2="820" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.35" pointer-events="none"/>
-              <line x1="960" y1="608" x2="1100" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.35" pointer-events="none"/>
-              <line x1="960" y1="608" x2="1260" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.35" pointer-events="none"/>
-              <line x1="960" y1="608" x2="960" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.35" pointer-events="none"/>
-              <g class="node" data-node="MT-AF">
-                <circle cx="960" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
-                <text x="960" y="666" class="node-label" font-size="10" fill="#ccfbf1">AF</text>
-                <text x="960" y="694" class="node-sub" font-size="8" fill="#99f6e4">AlphaFold</text>
-                <text x="960" y="706" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
+              <line x1="960" y1="608" x2="960" y2="636" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
+              <line x1="600" y1="636" x2="1320" y2="636" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
+              <line x1="600" y1="636" x2="600" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
+              <line x1="780" y1="636" x2="780" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
+              <line x1="960" y1="636" x2="960" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
+              <line x1="1140" y1="636" x2="1140" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
+              <line x1="1320" y1="636" x2="1320" y2="640" stroke="#2dd4bf" stroke-width="1" opacity="0.7" pointer-events="none"/>
               <g class="node" data-node="MT-ERN">
-                <circle cx="660" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
-                <text x="660" y="666" class="node-label" font-size="10" fill="#ccfbf1">ERN</text>
-                <text x="660" y="694" class="node-sub" font-size="8" fill="#99f6e4">Ernährung</text>
-                <text x="660" y="706" class="node-sub stxt" fill="#34d399">AWAKE</text>
+                <circle cx="600" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+                <text x="600" y="666" class="node-label" font-size="10" fill="#ccfbf1">ERN</text>
+                <text x="600" y="694" class="node-sub" font-size="8" fill="#99f6e4">Ernährung</text>
+                <text x="600" y="704" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
               <g class="node" data-node="MT-BEW">
-                <circle cx="820" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
-                <text x="820" y="666" class="node-label" font-size="10" fill="#ccfbf1">BEW</text>
-                <text x="820" y="694" class="node-sub" font-size="7" fill="#99f6e4">Bewegung &amp; Gelenke</text>
-                <text x="820" y="706" class="node-sub stxt" fill="#34d399">AWAKE</text>
+                <circle cx="780" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+                <text x="780" y="666" class="node-label" font-size="10" fill="#ccfbf1">BEW</text>
+                <text x="780" y="694" class="node-sub" font-size="8" fill="#99f6e4">Bewegung</text>
+                <text x="780" y="704" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
-              <g class="node" data-node="MT-SCHLAF">
-                <circle cx="1100" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
-                <text x="1100" y="666" class="node-label" font-size="9" fill="#ccfbf1">SCHLAF</text>
-                <text x="1100" y="694" class="node-sub" font-size="8" fill="#99f6e4">Schlaf</text>
-                <text x="1100" y="706" class="node-sub stxt" fill="#34d399">AWAKE</text>
+              <g class="node" data-node="MT-ORD">
+                <circle cx="960" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+                <text x="960" y="666" class="node-label" font-size="10" fill="#ccfbf1">ORD</text>
+                <text x="960" y="694" class="node-sub" font-size="8" fill="#99f6e4">Lebensordnung</text>
+                <text x="960" y="704" class="node-sub" font-size="8" fill="#99f6e4">· Schlaf</text>
+                <text x="960" y="714" class="node-sub stxt" fill="#34d399">AWAKE</text>
+              </g>
+              <g class="node" data-node="MT-HEIL">
+                <circle cx="1140" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+                <text x="1140" y="666" class="node-label" font-size="10" fill="#ccfbf1">HEIL</text>
+                <text x="1140" y="694" class="node-sub" font-size="8" fill="#99f6e4">Heilpflanzen</text>
+                <text x="1140" y="704" class="node-sub" font-size="8" fill="#99f6e4">· Salböle</text>
+                <text x="1140" y="714" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
               <g class="node" data-node="MT-EVI">
-                <circle cx="1260" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
-                <text x="1260" y="666" class="node-label" font-size="10" fill="#ccfbf1">EVI</text>
-                <text x="1260" y="694" class="node-sub" font-size="8" fill="#99f6e4">Evidenz</text>
-                <text x="1260" y="706" class="node-sub stxt" fill="#64748b">SLEEPING</text>
+                <circle cx="1320" cy="662" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+                <text x="1320" y="666" class="node-label" font-size="10" fill="#ccfbf1">EVI</text>
+                <text x="1320" y="694" class="node-sub" font-size="8" fill="#99f6e4">Quellenprüfung</text>
+                <text x="1320" y="704" class="node-sub stxt" fill="#34d399">AWAKE</text>
               </g>
-            </g>
-
-            <!-- RKW-COCKPIT • WEGWEISER -->
-            <g>
-              <text x="250" y="518" class="label" fill="#f59e0b" text-anchor="middle">RKW-COCKPIT • WEGWEISER</text>
-              <rect x="50" y="526" width="400" height="200" rx="14" fill="rgba(245,158,11,0.05)" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
-              <g class="node" data-node="WW-DSCHUNGEL">
-                <circle cx="120" cy="580" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-                <text x="120" y="584" class="node-label" font-size="7" fill="#fde68a">DSCH</text>
-                <text x="120" y="612" class="node-sub" font-size="7" fill="#fcd34d">Dschungelbuch</text>
-                <text x="120" y="624" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="WW-BALOO">
-                <circle cx="250" cy="580" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-                <text x="250" y="584" class="node-label" font-size="8" fill="#fde68a">BALOO</text>
-                <text x="250" y="612" class="node-sub" font-size="7" fill="#fcd34d">Führer</text>
-                <text x="250" y="624" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="WW-MOGLI">
-                <circle cx="380" cy="580" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-                <text x="380" y="584" class="node-label" font-size="8" fill="#fde68a">MOGLI</text>
-                <text x="380" y="612" class="node-sub" font-size="7" fill="#fcd34d">Navigator</text>
-                <text x="380" y="624" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="WW-MONIE">
-                <circle cx="120" cy="665" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-                <text x="120" y="669" class="node-label" font-size="8" fill="#fde68a">MONIE</text>
-                <text x="120" y="697" class="node-sub" font-size="7" fill="#fcd34d">Kapitalflüsse</text>
-                <text x="120" y="709" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="WW-EDU">
-                <circle cx="250" cy="665" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-                <text x="250" y="669" class="node-label" font-size="8" fill="#fde68a">EDU</text>
-                <text x="250" y="697" class="node-sub" font-size="7" fill="#fcd34d">EDUCATION</text>
-                <text x="250" y="709" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="WW-OPTI">
-                <circle cx="380" cy="665" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-                <text x="380" y="669" class="node-label" font-size="8" fill="#fde68a">OPTI</text>
-                <text x="380" y="697" class="node-sub" font-size="7" fill="#fcd34d">Opti-Steer</text>
-                <text x="380" y="709" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-            </g>
-
-            <!-- RKW-SCOUTS -->
-            <g>
-              <text x="250" y="748" class="label" fill="#818cf8" text-anchor="middle">RKW-SCOUTS</text>
-              <rect x="50" y="756" width="400" height="120" rx="14" fill="rgba(129,140,248,0.06)" stroke="#818cf8" stroke-width="1" stroke-dasharray="3,2"/>
-              <g class="node" data-node="RKW-RI">
-                <circle cx="90" cy="810" r="20" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="90" y="814" class="node-label" font-size="9" fill="#c7d2fe">RI</text>
-                <text x="90" y="840" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="RKW-UC">
-                <circle cx="160" cy="810" r="20" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="160" y="814" class="node-label" font-size="9" fill="#c7d2fe">UC</text>
-                <text x="160" y="840" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="RKW-LLE">
-                <circle cx="230" cy="810" r="20" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="230" y="814" class="node-label" font-size="9" fill="#c7d2fe">LLE</text>
-                <text x="230" y="840" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="RKW-SAL">
-                <circle cx="300" cy="810" r="20" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="300" y="814" class="node-label" font-size="9" fill="#c7d2fe">SAL</text>
-                <text x="300" y="840" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
-              <g class="node" data-node="RKW-ML">
-                <circle cx="370" cy="810" r="20" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-                <text x="370" y="814" class="node-label" font-size="9" fill="#c7d2fe">ML</text>
-                <text x="370" y="840" class="node-sub stxt" fill="#64748b">SLEEPING</text>
-              </g>
+              <text x="580" y="548" class="node-sub" font-size="7" fill="#5eead4" opacity="0.85">keine Gesundheitsdaten</text>
             </g>
 
             <!-- TRIGGERS -->
@@ -591,6 +683,24 @@
               </g>
             </g>
 
+            <!-- VERABSCHIEDET (v3.0, Stand 28.12.2026) -->
+            <g class="node" data-node="VERABSCHIEDET" opacity="0.8">
+              <rect x="50" y="770" width="420" height="146" rx="10" fill="rgba(15,23,42,0.7)" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="66" y="792" class="label" fill="#64748b" font-size="10">VERABSCHIEDET · ROLLEN ÜBERGEBEN</text>
+              <text x="66" y="812" font-size="9" fill="#64748b">Grok Regiedirektor, Regie</text>
+              <text x="454" y="812" font-size="9" fill="#94a3b8" text-anchor="end">→ Regiedirektor II</text>
+              <text x="66" y="829" font-size="9" fill="#64748b">ARCHY</text>
+              <text x="454" y="829" font-size="9" fill="#94a3b8" text-anchor="end">→ ARCHY II</text>
+              <text x="66" y="846" font-size="9" fill="#64748b">COF (Chief of Staff)</text>
+              <text x="454" y="846" font-size="9" fill="#94a3b8" text-anchor="end">→ Kanzler</text>
+              <text x="66" y="863" font-size="9" fill="#64748b">Daten-Scout, Evidenzprüfer, Bücher</text>
+              <text x="454" y="863" font-size="9" fill="#94a3b8" text-anchor="end">→ Evidenz-Scout</text>
+              <text x="66" y="880" font-size="9" fill="#64748b">Mathe-Prof, Rosary2</text>
+              <text x="454" y="880" font-size="9" fill="#94a3b8" text-anchor="end">→ Fidelio</text>
+              <text x="66" y="897" font-size="9" fill="#64748b">MediTeam (mit DOC)</text>
+              <text x="454" y="897" font-size="9" fill="#94a3b8" text-anchor="end">→ Kneipp-Team</text>
+            </g>
+
             <!-- Footer -->
             <g>
               <rect x="50" y="930" width="1820" height="70" rx="8" fill="#0f172a" opacity="0.85"/>
@@ -598,8 +708,10 @@
               <text x="420" y="958" font-size="11" fill="#64748b">○ SLEEPING (ruhend, bereit für Trigger)</text>
               <text x="860" y="958" font-size="11" fill="#a78bfa">⟲ VAULTS &amp; SCHLEIFEN (Selbstverbesserung)</text>
               <text x="1360" y="958" font-size="11" fill="#22d3ee">⟺ MULTI-PC SYNC via grok-build-sync</text>
-              <text x="90" y="980" font-size="10" fill="#2dd4bf">◆ MEDITEAM • Rosary Health, koordiniert von DOC  ·  KOORDINATION: Rollen und Codes, keine Gesundheitsdaten</text>
-              <text x="1830" y="980" font-size="10" fill="#475569" text-anchor="end">Wallpaper v2 • Stand 30.11.2026</text>
+              <text x="90" y="980" font-size="10" fill="#2dd4bf">◆ KNEIPP-TEAM • Rosary Health, fünf Säulen, Leitung DOC · Wasser  ·  keine Gesundheitsdaten  ·  KOORDINATION: Rollen und Codes</text>
+              <text x="1000" y="980" font-size="10" fill="#f59e0b">◌ UNBEKANNT (PC ohne Heartbeat)</text>
+              <text x="1220" y="980" font-size="10" fill="#86a89a">· M = manuell gesetzt, nicht live (gestrichelt)</text>
+              <text x="1830" y="980" font-size="10" fill="#475569" text-anchor="end">Wallpaper v3.1 • Heartbeat • Stand 29.12.2026</text>
             </g>
           </svg>
           <div id="lastRunHud">letzter Lauf: <strong id="lastRun">–</strong></div>
@@ -612,8 +724,8 @@
 
 <script type="application/json" id="embedded-state">
 {
-  "version": 2,
-  "generated": "2026-11-26",
+  "version": "3.1",
+  "generated": "2026-12-29",
   "nodes": {
     "COCKPIT": {
       "status": "awake",
@@ -765,173 +877,132 @@
       "updatedAt": 0,
       "by": ""
     },
-    "UWE": {
-      "status": "awake",
-      "note": "Uwe · Leitung und Freigabe",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "GB-MATHE": {
-      "status": "awake",
-      "note": "Mathe-Prof · wöchentlicher Mathe-Digest (Left to Solve, Lean, Millennium); nur melden und einordnen",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "GB-RDIR": {
-      "status": "awake",
-      "note": "Grok Regiedirektor · zentraler Koordinator / Chief of Staff",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "GB-REGIE": {
-      "status": "awake",
-      "note": "Regie · Team-Koordination",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "GB-ARCHY": {
-      "status": "awake",
-      "note": "ARCHY · Bildung und Verkündigung, Quellen",
-      "updatedAt": 0,
-      "by": ""
-    },
     "GB-FIDELIO": {
       "status": "awake",
-      "note": "Fidelio · Barde, Musik und Text",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "GB-DATEN": {
-      "status": "awake",
-      "note": "Daten-Scout · Datenanalysen, Agent-Search",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "GB-BUECHER": {
-      "status": "awake",
-      "note": "Bücher-Scout · Lese-Impulse",
+      "note": "Fidelio · Ton-Leitung, Shops, Mathe-Prof, Sicherheit/Wachhund (vormals Rosary2)",
       "updatedAt": 0,
       "by": ""
     },
     "GB-DOC": {
       "status": "awake",
-      "note": "DOC · Health & Longevity, Koordinator MediTeam",
+      "note": "DOC · Kneipp-Team Leitung · Wasser",
       "updatedAt": 0,
       "by": ""
     },
     "MT-ERN": {
       "status": "awake",
-      "note": "MediTeam Ernährung",
+      "note": "Kneipp-Team Ernährung",
       "updatedAt": 0,
       "by": ""
     },
     "MT-BEW": {
       "status": "awake",
-      "note": "MediTeam Bewegung & Gelenke",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "MT-SCHLAF": {
-      "status": "awake",
-      "note": "MediTeam Schlaf",
+      "note": "Kneipp-Team Bewegung",
       "updatedAt": 0,
       "by": ""
     },
     "MT-EVI": {
-      "status": "sleeping",
-      "note": "MediTeam Evidenzprüfer · nur auf Uwes Go, nicht automatisch wecken",
+      "status": "awake",
+      "note": "Kneipp-Team Quellenprüfung",
+      "updatedAt": 0,
+      "by": ""
+    },
+    "GB-KANZLER": {
+      "status": "awake",
+      "note": "Kanzler · Chief of Staff, leitet die Montags-Runde (übernimmt COF)",
+      "updatedAt": 0,
+      "by": ""
+    },
+    "GB-RDIR2": {
+      "status": "awake",
+      "note": "Regiedirektor II · Filmreihe, Renderplan (übernimmt Grok Regiedirektor und Regie)",
+      "updatedAt": 0,
+      "by": ""
+    },
+    "GB-ARCHY2": {
+      "status": "awake",
+      "note": "ARCHY II · Baumeister & Design (übernimmt ARCHY)",
+      "updatedAt": 0,
+      "by": ""
+    },
+    "GB-MASTER": {
+      "status": "awake",
+      "note": "MASTER · Moodle & Gewissheits-Labor, nur mit Uwes Ja",
+      "updatedAt": 0,
+      "by": ""
+    },
+    "GB-EVIDENZ": {
+      "status": "awake",
+      "note": "Evidenz-Scout · Quellen, Bücher, Evidenz (übernimmt Daten-Scout, Evidenzprüfer, Bücher-Scout)",
       "updatedAt": 0,
       "by": ""
     },
     "GB-MARVIN": {
       "status": "awake",
-      "note": "Marvin ROSARYX · Raumfahrt-Robo-Bot, Ceres-Landeplätze, später Perry-Wiki/ASTRA",
+      "note": "Marvin ROSARYX · Raumfahrt, Ceres-Kurs",
       "updatedAt": 0,
       "by": ""
     },
-    "MT-AF": {
-      "status": "sleeping",
-      "note": "AlphaFold · MediTeam, nur technischer Rahmen, keine medizinische Auswertung, keine Gesundheitsdaten",
+    "GB-ALPHAFOLD": {
+      "status": "awake",
+      "note": "AlphaFold-Kulturen · Biochemie, Proteasen",
       "updatedAt": 0,
       "by": ""
     },
-    "AF-KULT": {
-      "status": "sleeping",
-      "note": "AlphaFold-Kulturen · Grok-Bot-Teammitglied, Standnotiz Kulturen/Bio2.0, kein Verkauf, keine medizinische Auswertung",
+    "MT-ORD": {
+      "status": "awake",
+      "note": "Kneipp-Team Lebensordnung · Schlaf (vormals SCHLAF)",
       "updatedAt": 0,
       "by": ""
     },
-    "WW-DSCHUNGEL": {
-      "status": "sleeping",
-      "note": "Dschungelbuch · zentraler Wegweiser, RKW-Cockpit",
+    "MT-HEIL": {
+      "status": "awake",
+      "note": "Kneipp-Team Heilpflanzen · Salböle",
       "updatedAt": 0,
       "by": ""
     },
-    "WW-BALOO": {
-      "status": "sleeping",
-      "note": "Baloo · weiser Führer, RKW-Cockpit",
+    "ROSARY2": {
+      "status": "awake",
+      "note": "ROSARY2 Watchdog · Sicherheit und Evidenz · Rolle bei Fidelio · Duo mit Weißem Boten",
       "updatedAt": 0,
-      "by": ""
+      "by": "",
+      "name": "ROSARY2 Watchdog",
+      "notePath": "Koordination/Rosary2.md"
     },
-    "WW-MOGLI": {
-      "status": "sleeping",
-      "note": "Mogli · Navigator, RKW-Cockpit",
+    "GEM-WEISSER-BOTE": {
+      "status": "awake",
+      "name": "Weißer Bote (Gemini-Gem, tokenfrei)",
+      "type": "gemini-gem",
+      "note": "Weißer Bote (Gemini-Gem, tokenfrei) · Mathe-Lehrer für den Q-Hebel · Duo mit ROSARY2 Watchdog bei Fidelio",
       "updatedAt": 0,
-      "by": ""
-    },
-    "WW-MONIE": {
-      "status": "sleeping",
-      "note": "Monie · Kapitalflüsse (keine Kontodaten im öffentlichen Stand), RKW-Cockpit",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "WW-EDU": {
-      "status": "sleeping",
-      "note": "EDUCATION · Wissensamplifikation, RKW-Cockpit",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "WW-OPTI": {
-      "status": "sleeping",
-      "note": "Opti-Steer · Prozessoptimierung, RKW-Cockpit",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "RKW-RI": {
-      "status": "sleeping",
-      "note": "RKW-Innovation · Scout, Wecken nur nach Ja",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "RKW-UC": {
-      "status": "sleeping",
-      "note": "Uni-Campus · Scout, Wecken nur nach Ja",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "RKW-LLE": {
-      "status": "sleeping",
-      "note": "Live & Learn & Earn · Scout, Wecken nur nach Ja",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "RKW-SAL": {
-      "status": "sleeping",
-      "note": "Sales-Channels · Scout, Wecken nur nach Ja",
-      "updatedAt": 0,
-      "by": ""
-    },
-    "RKW-ML": {
-      "status": "sleeping",
-      "note": "MicroLiving · Scout, Wecken nur nach Ja",
-      "updatedAt": 0,
-      "by": ""
+      "by": "",
+      "tokenfrei": true,
+      "url": "https://gemini.google.com/gem/18MSL8vgbrWjedMBWU-8NXIOLvylaN2BP?usp=sharing",
+      "avatar": "inline SVG (.wb-avatar)",
+      "notePath": "Koordination/Weisser-Bote.md",
+      "parent": "GB-FIDELIO"
     }
   },
   "tasks": [],
-  "rules": []
+  "rules": [],
+  "edges": [
+    {
+      "from": "GB-FIDELIO",
+      "to": "ROSARY2",
+      "type": "verantwortet"
+    },
+    {
+      "from": "GB-FIDELIO",
+      "to": "GEM-WEISSER-BOTE",
+      "type": "verantwortet"
+    },
+    {
+      "from": "ROSARY2",
+      "to": "GEM-WEISSER-BOTE",
+      "type": "duo"
+    }
+  ]
 }
-
 </script>
 <script>
 (function () {
@@ -951,7 +1022,7 @@
     "SC-03": "Scout SC-03.",
     "SC-04": "Scout SC-04.",
     "SC-05": "Scout SC-05.",
-    "SC-06": "Rosary2 · Leitung Sicherheit & Wachhund (seit 21.12.2026, direkt unter Uwe): Ablaufdaten, Sicherheitswarnungen, Prüfaufträge (keine Geheimnisse im Wallpaper).",
+    "SC-06": "Rosary2 · Leitung Sicherheit & Wachhund (seit 21.12.2026): Ablaufdaten, Sicherheitswarnungen, Prüfaufträge (keine Geheimnisse im Wallpaper).",
     "SC-07": "Scout SC-07.",
     MAPS: "Karten-Cluster (3 Knoten).",
     WIKI: "Wiki-Cluster (2 Knoten).",
@@ -961,36 +1032,25 @@
     "PC-2": "Heimnetz-Rechner PC-2.",
     "PC-3": "Heimnetz-Rechner PC-3.",
     "PC-4": "Heimnetz-Rechner PC-4.",
-    "UWE": "Uwe — Leitung und Freigabe.",
-    "GB-MATHE": "Mathe-Prof — wöchentlicher Mathe-Digest (Left to Solve, Lean, Millennium); nur melden und einordnen, keine Kosten oder Beiträge ohne Uwes Ja.",
-    "GB-RDIR": "Grok Regiedirektor — zentraler Koordinator / Chief of Staff.",
-    "GB-REGIE": "Regie — Team-Koordination und Übergaben.",
-    "GB-ARCHY": "ARCHY — Bildung und Verkündigung, Quellen.",
-    "GB-FIDELIO": "Fidelio — Barde, Musik und Text.",
-    "GB-DATEN": "Daten-Scout — Datenanalysen, Agent-Search.",
-    "GB-BUECHER": "Bücher-Scout — Lese-Impulse.",
-    "GB-DOC": "DOC — Health & Longevity, Koordinator MediTeam.",
-    "MT-ERN": "MediTeam Ernährung.",
-    "MT-BEW": "MediTeam Bewegung & Gelenke.",
-    "MT-SCHLAF": "MediTeam Schlaf.",
-    "MT-EVI": "MediTeam Evidenzprüfer — nur auf Uwes Go, nicht automatisch wecken.",
-    "MT-AF": "AlphaFold — MediTeam, nur technischer Rahmen, keine medizinische Auswertung, keine Gesundheitsdaten.",
-    "AF-KULT": "AlphaFold-Kulturen — Grok-Bot-Teammitglied, Standnotiz Kulturen/Bio2.0, kein Verkauf, keine medizinische Auswertung.",
-    "GB-MARVIN": "Marvin ROSARYX — Raumfahrt-Robo-Bot.",
-    "WW-DSCHUNGEL": "Dschungelbuch — zentraler Wegweiser, RKW-Cockpit.",
-    "WW-BALOO": "Baloo — weiser Führer, RKW-Cockpit.",
-    "WW-MOGLI": "Mogli — Navigator, RKW-Cockpit.",
-    "WW-MONIE": "Monie — Kapitalflüsse, ohne Kontodaten im öffentlichen Stand.",
-    "WW-EDU": "EDUCATION — Wissensamplifikation, RKW-Cockpit.",
-    "WW-OPTI": "Opti-Steer — Prozessoptimierung, RKW-Cockpit.",
-    "RKW-RI": "RKW-Innovation — Scout, Wecken nur nach Ja.",
-    "RKW-UC": "Uni-Campus — Scout, Wecken nur nach Ja.",
-    "RKW-LLE": "Live & Learn & Earn — Scout, Wecken nur nach Ja.",
-    "RKW-SAL": "Sales-Channels — Scout, Wecken nur nach Ja.",
-    "RKW-ML": "MicroLiving — Scout, Wecken nur nach Ja."
+    "GB-KANZLER": "Kanzler — Chief of Staff, leitet die Montags-Runde (übernimmt COF). Stand 28.12.2026.",
+    "GB-FIDELIO": "Fidelio — Ton-Leitung, Shops, Mathe-Prof, Sicherheit/Wachhund (vormals Rosary2).",
+    "ROSARY2": "ROSARY2 Watchdog — Sicherheit und Evidenz, Rolle bei Fidelio. Duo mit dem Weißen Boten. Stand 29.12.2026.",
+    "GEM-WEISSER-BOTE": "Weißer Bote (Gemini-Gem, tokenfrei) — Mathe-Lehrer für den Q-Hebel: Extremwerte und Primzahl-Zählung in endlichen Schritten ohne Grenzwert, Übungen, exakte Brüche, Königselle. Läuft in Uwes Google-Konto und verbraucht keine Tokens des Bot-Teams. Duo mit ROSARY2 Watchdog bei Fidelio.",
+    "GB-RDIR2": "Regiedirektor II — Filmreihe Goldenes Zeitalter, Renderplan (übernimmt Grok Regiedirektor und Regie).",
+    "GB-ARCHY2": "ARCHY II — Baumeister & Design (übernimmt ARCHY).",
+    "GB-MASTER": "MASTER — Moodle & Gewissheits-Labor, nur mit Uwes Ja.",
+    "GB-EVIDENZ": "Evidenz-Scout — Quellen, Bücher, Evidenz (übernimmt Daten-Scout, Evidenzprüfer, Bücher-Scout).",
+    "GB-MARVIN": "Marvin ROSARYX — Raumfahrt, Ceres-Kurs.",
+    "GB-ALPHAFOLD": "AlphaFold-Kulturen — Biochemie, Proteasen.",
+    "VERABSCHIEDET": "Verabschiedet · Rollen übergeben (28.12.2026).",
+    "GB-DOC": "DOC — Kneipp-Team: Leitung · Wasser.",
+    "MT-ERN": "Kneipp-Team — Ernährung (Säule 2).",
+    "MT-BEW": "Kneipp-Team — Bewegung (Säule 3).",
+    "MT-ORD": "Kneipp-Team — Lebensordnung · Schlaf (Säule 4, vormals SCHLAF).",
+    "MT-HEIL": "Kneipp-Team — Heilpflanzen · Salböle (Säule 5).",
+    "MT-EVI": "Kneipp-Team — Quellenprüfung (EVI)."
   };
 
-  const EMBEDDED_ONLY = true;
   const httpMode = false; // öffentliche Seite: nur eingebettete Daten, kein Fetch, kein lokaler Server
   const STATE_FILES = [];
   const knownIds = [...document.querySelectorAll("[data-node]")].map(e => e.dataset.node);
@@ -1025,24 +1085,87 @@
   let roleTimer = null;
   const fmt = new Intl.DateTimeFormat("de-DE", { dateStyle: "short", timeStyle: "medium", timeZone: "Europe/Berlin" });
 
-  function isAwake(id) {
+  // v2.1: Heartbeat für ALLE Knoten. Dateien: heartbeats/heartbeat-<CODE>.json {code, ts, iso, by}
+  // Regel: Heartbeat <= 5 min alt -> AWAKE (live), älter -> SLEEPING (zuletzt gesehen).
+  // Kein Heartbeat: PCs -> UNBEKANNT; andere Knoten -> manueller Status aus der State-Datei, markiert als "manuell".
+  const PC_IDS = ["PC-1", "PC-2", "PC-3", "PC-4"];
+  const HB_DIR = "heartbeats/";
+  const HB_MAX_AGE_MS = 5 * 60 * 1000;
+  let hb = {}; // code -> { ts, by }
+  function isPc(id) { return PC_IDS.includes(id); }
+  function nodeInfo(id) {
+    const h = hb[id];
+    if (h && h.ts) {
+      return { st: (Date.now() - h.ts) <= HB_MAX_AGE_MS ? "awake" : "sleeping", src: "hb", ts: h.ts, by: h.by || "" };
+    }
+    if (isPc(id)) return { st: "unknown", src: "none" };
     const n = state.nodes[id];
-    return !n || n.status === "awake";
+    return { st: (!n || n.status === "awake") ? "awake" : "sleeping", src: "manual", ts: (n && n.updatedAt) || 0, by: (n && n.by) || "" };
+  }
+  function isAwake(id) { return nodeInfo(id).st === "awake"; }
+  const ST_LABEL = { awake: "AWAKE", sleeping: "SLEEPING", unknown: "UNBEKANNT" };
+  const ST_COLOR = { awake: "#34d399", sleeping: "#64748b", unknown: "#f59e0b" };
+  const MAN_COLOR = { awake: "#86a89a", sleeping: "#64748b" };
+  const CODE_RE = /^[A-Za-z0-9_-]{1,40}$/;
+
+  async function listHeartbeatCodes() {
+    // Der lokale Server liefert für Ordner eine Verzeichnisliste; daraus die vorhandenen Codes lesen.
+    try {
+      const res = await fetch(HB_DIR + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return [];
+      const html = await res.text();
+      const codes = new Set();
+      html.replace(/heartbeat-([A-Za-z0-9_-]{1,40})\.json/g, (m, c) => { codes.add(c); return m; });
+      return [...codes];
+    } catch (e) { return null; }
+  }
+
+  async function pollHeartbeats() {
+    const next = {};
+    if (httpMode) {
+      let codes = await listHeartbeatCodes();
+      if (codes === null) codes = knownIds; // Liste nicht lesbar: jeden Knoten einzeln versuchen
+      await Promise.all(codes.filter(c => CODE_RE.test(c)).map(async code => {
+        try {
+          const res = await fetch(HB_DIR + "heartbeat-" + code + ".json?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) return;
+          const j = await res.json();
+          const ts = Number(j && j.ts);
+          if (ts > 0) next[code] = { ts, by: (j && typeof j.by === "string") ? j.by.slice(0, 40) : "" };
+        } catch (e) { /* kein Heartbeat */ }
+      }));
+    }
+    hb = next;
+    render();
+    const live = document.getElementById("liveLabel");
+    if (live && httpMode) {
+      const n = knownIds.filter(id => hb[id] && (Date.now() - hb[id].ts) <= HB_MAX_AGE_MS).length;
+      live.textContent = "LIVE • Heartbeat " + n + "/" + new Set(knownIds).size + " Knoten • " + fmt.format(new Date());
+    }
+  }
+
+  function seenText(id) {
+    const i = nodeInfo(id);
+    if (i.src === "hb") return "Heartbeat · zuletzt gesehen: " + fmt.format(new Date(i.ts)) + (i.by ? " (" + i.by + ")" : "");
+    if (i.src === "none") return "kein Heartbeat · zuletzt gesehen: nie / unbekannt" + (httpMode ? "" : " (Datei-Modus)");
+    return "manuell · zuletzt gesetzt: " + (i.ts ? fmt.format(new Date(i.ts)) + (i.by ? " von " + i.by : "") : "nie (Startwert)") + " · nicht live";
   }
 
   function render() {
     document.querySelectorAll("[data-node]").forEach(g => {
       const id = g.dataset.node;
-      const awake = isAwake(id);
+      const info = nodeInfo(id);
+      const awake = info.st === "awake";
+      g.classList.toggle("manual", info.src === "manual");
+      g.classList.toggle("unknown", info.st === "unknown");
+      let tip = g.querySelector(":scope > title");
+      if (!tip) { tip = document.createElementNS("http://www.w3.org/2000/svg", "title"); g.prepend(tip); }
+      tip.textContent = id + " · " + ST_LABEL[info.st] + " · " + seenText(id);
       g.classList.toggle("awake", awake);
-      g.classList.toggle("sleeping", !awake);
+      g.classList.toggle("sleeping", info.st === "sleeping");
       g.querySelectorAll("text.stxt").forEach(t => {
-        const raw = t.textContent.replace(/^(AWAKE|SLEEPING|SLEEP|SYNC)/, "");
-        t.textContent = (awake ? "AWAKE" : "SLEEPING") + (raw && !/^(AWAKE|SLEEPING)/.test(t.textContent) ? raw : "");
-        if (/^(AWAKE|SLEEPING)/.test(t.textContent) || t.classList.contains("stxt")) {
-          t.textContent = awake ? "AWAKE" : "SLEEPING";
-          t.setAttribute("fill", awake ? "#34d399" : "#64748b");
-        }
+        t.textContent = ST_LABEL[info.st] + (info.src === "manual" ? " · M" : "");
+        t.setAttribute("fill", info.src === "manual" ? MAN_COLOR[info.st] : ST_COLOR[info.st]);
       });
     });
     const sub = document.getElementById("autoSub");
@@ -1064,9 +1187,10 @@
     const n = state.nodes[id] || defaultNode();
     const card = document.getElementById("roleCard");
     document.getElementById("roleId").textContent = id;
-    const st = n.status === "awake" ? "AWAKE" : "SLEEPING";
-    const cls = n.status === "awake" ? "st-awake" : "st-sleeping";
-    const when = n.updatedAt ? " · zuletzt " + fmt.format(new Date(n.updatedAt)) + (n.by ? " von " + n.by : "") : "";
+    const info = nodeInfo(id);
+    const st = ST_LABEL[info.st];
+    const cls = "st-" + info.st;
+    const when = " · " + seenText(id);
     document.getElementById("roleMeta").innerHTML = 'Status: <span class="' + cls + '">' + st + "</span>" + when;
     document.getElementById("roleText").textContent = DESC[id] || n.note || "Rolle nicht hinterlegt.";
     card.style.display = "block";
@@ -1125,7 +1249,7 @@
   function runPulse() {
     setLastRun(new Date());
     ripple();
-    const colors = { "p-sync": "#22d3ee", "p-ex": "#fbbf24", "p-dir": "#14b8a6", "p-koord": "#d4af37", "p-scouts": "#f472b6", "p-maps": "#14b8a6", "p-wiki": "#a78bfa", "p-medi": "#2dd4bf", "p-trig": "#34d399", "p-weg": "#f59e0b", "p-rkw": "#818cf8" };
+    const colors = { "p-sync": "#22d3ee", "p-ex": "#fbbf24", "p-dir": "#14b8a6", "p-koord": "#d4af37", "p-scouts": "#f472b6", "p-maps": "#14b8a6", "p-wiki": "#a78bfa", "p-medi": "#2dd4bf", "p-trig": "#34d399" };
     let i = 0;
     document.querySelectorAll("#pulsePaths path").forEach(path => {
       pulseAlong(path, i * 70, colors[path.id] || "#fbbf24");
@@ -1191,14 +1315,16 @@
   render();
   poll().then(ok => {
     if (!httpMode) {
-      document.getElementById("liveLabel").textContent = "LIVE • eingebettete Daten • Auto-Puls 60 s";
+      document.getElementById("liveLabel").textContent = "LIVE • v3.1 • eingebettete Daten • Auto-Puls 60 s";
     } else if (!ok) {
       document.getElementById("liveLabel").textContent = "LIVE • Fallback eingebettet • warte auf State";
     }
+    return pollHeartbeats();
   });
 
   setInterval(async () => {
     await poll();
+    await pollHeartbeats();
     if (autoOn) runPulse();
   }, 60000);
 })();
